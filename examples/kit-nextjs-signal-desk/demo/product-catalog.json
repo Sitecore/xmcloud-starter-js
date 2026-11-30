@@ -1,0 +1,247 @@
+[
+  {
+    "key": "audio",
+    "label": {
+      "en-US": "Personal audio",
+      "es-ES": "Audio personal"
+    },
+    "products": [
+      {
+        "sku": "SD-RELAY-01",
+        "image": "products/relay-wireless-headphones.png",
+        "description": {
+          "en-US": "Wireless over-ear headphones for focused work, calls, and listening between meetings. The padded headband and graphite finish suit a home or shared office.",
+          "es-ES": "Auriculares inalámbricos circumaurales para concentrarte, atender llamadas y escuchar música entre reuniones. La diadema acolchada y el acabado grafito encajan en oficinas domésticas y compartidas."
+        }
+      },
+      {
+        "sku": "SD-TONE-01",
+        "image": "products/tone-desktop-speakers.png",
+        "description": {
+          "en-US": "A pair of compact desktop speakers for calls, music, and video at a personal workstation. Place one on each side of the display to keep the desk layout balanced.",
+          "es-ES": "Par de altavoces compactos para llamadas, música y vídeo en un puesto individual. Coloca uno a cada lado de la pantalla para mantener el escritorio equilibrado."
+        }
+      },
+      {
+        "sku": "SD-QUIET-01",
+        "image": "products/quiet-mic.png",
+        "description": {
+          "en-US": "A desktop USB microphone for clearer voice capture during remote presentations, training sessions, and recordings.",
+          "es-ES": "Micrófono USB de sobremesa para captar la voz durante presentaciones remotas, sesiones de formación y grabaciones."
+        }
+      },
+      {
+        "sku": "SD-RELAY-STAND-01",
+        "image": "products/relay-headset-stand.png",
+        "description": {
+          "en-US": "A headset stand that keeps headphones within reach and clears space on the desk.",
+          "es-ES": "Soporte que mantiene los auriculares a mano y libera espacio en el escritorio."
+        }
+      },
+      {
+        "sku": "SD-RELAY-CALL-01",
+        "image": "products/relay-call-headset.png",
+        "description": {
+          "en-US": "A wired USB headset with a boom microphone for daily calls, training, and shared workstations.",
+          "es-ES": "Auriculares USB con cable y micrófono de brazo para llamadas diarias, formación y puestos compartidos."
+        }
+      }
+    ]
+  },
+  {
+    "key": "collaboration",
+    "label": {
+      "en-US": "Video and meetings",
+      "es-ES": "Vídeo y reuniones"
+    },
+    "products": [
+      {
+        "sku": "SD-ATLAS-01",
+        "image": "products/atlas-video-bar.png",
+        "description": {
+          "en-US": "A video bar for compact hybrid meeting rooms. Its single enclosure keeps the camera and room audio together beneath the display.",
+          "es-ES": "Barra de vídeo para salas pequeñas de reuniones híbridas. Reúne la cámara y el audio de la sala en una sola unidad bajo la pantalla."
+        }
+      },
+      {
+        "sku": "SD-BEAM-01",
+        "image": "products/beam-speakerphone.png",
+        "description": {
+          "en-US": "A tabletop speakerphone for small group calls. Place it near the center of the table so participants can speak and listen from their seats.",
+          "es-ES": "Altavoz manos libres de sobremesa para llamadas en grupos pequeños. Colócalo en el centro de la mesa para que todos puedan hablar y escuchar desde su asiento."
+        }
+      },
+      {
+        "sku": "SD-VISTA-01",
+        "image": "products/vista-webcam.png",
+        "description": {
+          "en-US": "A compact webcam for everyday video calls and remote onboarding. It sits above the display for a natural line of sight.",
+          "es-ES": "Cámara web compacta para videollamadas diarias y sesiones de incorporación remotas. Se coloca sobre la pantalla para mantener una línea de visión natural."
+        }
+      },
+      {
+        "sku": "SD-ROOM-READY-01",
+        "image": "products/room-ready-kit.png",
+        "description": {
+          "en-US": "A coordinated equipment kit for outfitting a small hybrid meeting room.",
+          "es-ES": "Kit de equipamiento coordinado para preparar una sala pequeña de reuniones híbridas."
+        }
+      },
+      {
+        "sku": "SD-CUE-01",
+        "image": "products/cue-meeting-remote.png",
+        "description": {
+          "en-US": "A compact handheld remote for advancing slides during presentations and training sessions.",
+          "es-ES": "Mando de mano compacto para avanzar diapositivas durante presentaciones y sesiones de formación."
+        }
+      }
+    ]
+  },
+  {
+    "key": "connectivity",
+    "label": {
+      "en-US": "Connectivity and power",
+      "es-ES": "Conectividad y alimentación"
+    },
+    "products": [
+      {
+        "sku": "SD-ANCHOR-01",
+        "image": "products/anchor-usb-c-dock.png",
+        "description": {
+          "en-US": "A desktop USB-C dock that brings frequently used peripherals together at a permanent workstation. Front-facing ports keep everyday connections within reach.",
+          "es-ES": "Base USB-C de sobremesa que reúne los periféricos de uso habitual en un puesto fijo. Los puertos frontales facilitan el acceso a las conexiones diarias."
+        }
+      },
+      {
+        "sku": "SD-PORT-01",
+        "image": "products/port-travel-hub.png",
+        "description": {
+          "en-US": "A compact USB-C hub with a short attached cable for mobile work, shared desks, and presentations away from the office.",
+          "es-ES": "Concentrador USB-C compacto con cable corto integrado para trabajar en movilidad, usar puestos compartidos y hacer presentaciones fuera de la oficina."
+        }
+      },
+      {
+        "sku": "SD-POWER-01",
+        "image": "products/power-pod.png",
+        "description": {
+          "en-US": "A desktop charging station that gives everyday devices a consistent place to charge at a home office or shared workstation.",
+          "es-ES": "Estación de carga de sobremesa que reúne los dispositivos de uso diario en un mismo lugar, tanto en casa como en un puesto compartido."
+        }
+      },
+      {
+        "sku": "SD-LOOP-01",
+        "image": "products/loop-cable-kit.png",
+        "description": {
+          "en-US": "A cable management kit for keeping the connections at a desk organized and easy to trace.",
+          "es-ES": "Kit de organización de cables para mantener ordenadas las conexiones del escritorio e identificarlas con facilidad."
+        }
+      },
+      {
+        "sku": "SD-VOLT-01",
+        "image": "products/volt-usb-c-charger.png",
+        "description": {
+          "en-US": "A compact wall charger with two USB-C ports for everyday charging at home or on the go.",
+          "es-ES": "Cargador de pared compacto con dos puertos USB-C para cargar dispositivos en casa o fuera de ella."
+        }
+      }
+    ]
+  },
+  {
+    "key": "ergonomics",
+    "label": {
+      "en-US": "Workstation ergonomics",
+      "es-ES": "Ergonomía del puesto"
+    },
+    "products": [
+      {
+        "sku": "SD-FOLIO-01",
+        "image": "products/folio-laptop-stand.png",
+        "description": {
+          "en-US": "A laptop stand that raises the display for a more comfortable desk setup. Pair it with a separate keyboard and mouse for daily work.",
+          "es-ES": "Soporte que eleva la pantalla del portátil para trabajar con mayor comodidad. Combínalo con un teclado y un ratón externos para el uso diario."
+        }
+      },
+      {
+        "sku": "SD-SPAN-01",
+        "image": "products/span-monitor-arm.png",
+        "description": {
+          "en-US": "A monitor arm that frees up desk space and helps position the display for your seating height and viewing distance.",
+          "es-ES": "Brazo para monitor que libera espacio en el escritorio y facilita colocar la pantalla a la altura y distancia que necesitas."
+        }
+      },
+      {
+        "sku": "SD-HAVEN-01",
+        "image": "products/haven-footrest.png",
+        "description": {
+          "en-US": "A footrest for seated workstations that supports a stable position when chair and desk heights leave your feet above the floor.",
+          "es-ES": "Reposapiés para puestos de trabajo sentados. Ofrece un apoyo estable cuando la altura de la silla y la mesa deja los pies sin apoyo en el suelo."
+        }
+      },
+      {
+        "sku": "SD-DESK-READY-01",
+        "image": "products/desk-ready-kit.png",
+        "description": {
+          "en-US": "A coordinated starter kit for setting up a comfortable workstation at home or in the office.",
+          "es-ES": "Kit básico coordinado para preparar un puesto de trabajo cómodo en casa o en la oficina."
+        }
+      },
+      {
+        "sku": "SD-TILT-01",
+        "image": "products/tilt-vertical-mouse.png",
+        "description": {
+          "en-US": "A right-handed vertical mouse designed to support a more upright grip during desk work.",
+          "es-ES": "Ratón vertical para diestros diseñado para mantener un agarre más vertical durante el trabajo de escritorio."
+        }
+      }
+    ]
+  },
+  {
+    "key": "desk-essentials",
+    "label": {
+      "en-US": "Desk lighting and accessories",
+      "es-ES": "Iluminación y accesorios de escritorio"
+    },
+    "products": [
+      {
+        "sku": "SD-ARC-01",
+        "image": "products/arc-monitor-light.png",
+        "description": {
+          "en-US": "A monitor-mounted light that illuminates the area in front of the screen while keeping the desktop clear.",
+          "es-ES": "Luz que se instala en el monitor para iluminar la zona situada frente a la pantalla y mantener despejado el escritorio."
+        }
+      },
+      {
+        "sku": "SD-LUMA-01",
+        "image": "products/luma-desk-lamp.png",
+        "description": {
+          "en-US": "A desk lamp for reading, writing, and other tasks that benefit from a dedicated pool of light.",
+          "es-ES": "Lámpara de escritorio para leer, escribir y realizar tareas que requieren luz dirigida."
+        }
+      },
+      {
+        "sku": "SD-FRAME-01",
+        "image": "products/frame-compact-keyboard.png",
+        "description": {
+          "en-US": "A compact keyboard that leaves more room for a mouse, notebook, or other desk essentials at smaller workstations.",
+          "es-ES": "Teclado compacto que deja más sitio para el ratón, una libreta y otros accesorios en puestos de trabajo pequeños."
+        }
+      },
+      {
+        "sku": "SD-DRIFT-01",
+        "image": "products/drift-desk-mat.png",
+        "description": {
+          "en-US": "A desk mat that defines the keyboard and mouse area and protects the work surface.",
+          "es-ES": "Alfombrilla que delimita la zona del teclado y el ratón y protege la superficie de trabajo."
+        }
+      },
+      {
+        "sku": "SD-TRAY-01",
+        "image": "products/tray-desk-organizer.png",
+        "description": {
+          "en-US": "A walnut desk tray with a removable compartment for pens and small accessories.",
+          "es-ES": "Bandeja de nogal con un compartimento extraíble para bolígrafos y pequeños accesorios."
+        }
+      }
+    ]
+  }
+]

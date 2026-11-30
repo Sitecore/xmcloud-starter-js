@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { AppPlaceholder, Text } from '@sitecore-content-sdk/nextjs';
 import { NavigationLink } from '../../../components/storefront/NavigationLink';
 import { notFound } from 'next/navigation';
+import { randomUUID } from 'node:crypto';
 import { DemoAnalytics } from '../../../components/storefront/DemoAnalytics';
 import { EditingPreview } from '../../../components/storefront/EditingPreview';
 import { SearchResults } from '../../../components/storefront/SearchResults';
@@ -12,6 +13,7 @@ import { StorefrontHero } from '../../../components/storefront/StorefrontHero';
 import { auth, authLink, getVisitor } from '../../../lib/auth';
 import { getCart } from '../../../lib/cart';
 import { copy, formatPrice, isGuidePath, isLocale, products, storefrontPaths } from '../../../lib/content';
+import { availableStock } from '../../../lib/demo-inventory';
 import { getCmsFields, getCmsPage, getCmsPreview, getGuideKind, getGuideTree, getHeroFields, getResourceEditingFields, getResourcePage, readEditableText, readImage, readProduct, readText } from '../../../lib/sitecore';
 import { findMatches } from '../../../lib/search';
 import { segments } from '../../../lib/segments';
@@ -86,7 +88,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function Page({ params, searchParams }: PageProps) {
   const { locale, slug, fields, preview, page, product: productTemplate, guide } = await route(params);
   const t = copy[locale];
-  const [query, { audience, segment, visitorId }, cart] = await Promise.all([searchParams, getVisitor(), getCart()]);
+  const [query, { audience, segment, visitorId }, { items: cart, revision }] =
+    await Promise.all([searchParams, getVisitor(), getCart()]);
   const link = (path: string) => `/${locale}/${path}`;
   const market = query.market === 'ny';
   const search = typeof query.q === 'string' ? query.q.trim().slice(0, 100) : '';
@@ -108,6 +111,9 @@ export default async function Page({ params, searchParams }: PageProps) {
     slug === '' ? getHeroFields(locale) : undefined,
   ]);
   const product = productTemplate && readProduct(productTemplate, locale, fields);
+  const productStock = productTemplate ? availableStock(productTemplate.sku) : 0;
+  const stockShortage = isCartPage && listedProducts.some(({ path, sku }) => cart[path] > availableStock(sku));
+  const checkoutRevision = slug === 'checkout' && listedProducts.length ? revision ?? randomUUID() : undefined;
   const results = matches.filter(({ kind }) => query.type !== (kind === 'product' ? 'guides' : 'products'));
   const quantity = Object.values(cart).reduce((sum, count) => sum + count, 0);
   const total = isCartPage ? productCards.reduce((sum, item) => sum + item.price * cart[item.path], 0) : 0;
@@ -187,7 +193,11 @@ export default async function Page({ params, searchParams }: PageProps) {
         <div><p className="eyebrow">{product.sku}</p>{editableText('Title', product.title, 'h1')}{editableText('Summary', product.summary, 'p')}
           {editableText('Specifications', readText(fields, 'Specifications', product[locale].details), 'p')}
           <p className="price">{formatPrice(locale, product.price)}</p>
-          <form action={editCart.bind(null, locale, 'add', product.path)}><PendingButton>{t.add}</PendingButton></form>
+          <p>{productStock ? `${t.demoStock} · ${productStock.toLocaleString(locale)}` : t.outOfStock}</p>
+          {query.stock === '1' && <p role="status">{t.stockChanged}</p>}
+          <form action={editCart.bind(null, locale, 'add', product.path, undefined)}>
+            <PendingButton disabled={!productStock || (cart[product.path] ?? 0) >= productStock}>{t.add}</PendingButton>
+          </form>
         </div>
         {!preview && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema).replace(/</g, '\\u003c') }} />}
       </section>}
@@ -211,17 +221,21 @@ export default async function Page({ params, searchParams }: PageProps) {
         <h1>{slug === 'cart' ? t.cart : t.checkout}</h1>
         {slug === 'checkout' && query.complete === '1' ? <p role="status">{t.confirmation}</p>
           : quantity ? <>
+            {(query.stock === '1' || stockShortage) && <p role="status">{t.stockChanged}</p>}
             {productCards.map((item) => <div className="actions" key={item.path}>
               <p><NavigationLink href={link(item.path)}>{item.title}</NavigationLink> · {t.quantity} {cart[item.path]}</p>
-              {slug === 'cart' && <form action={editCart.bind(null, locale, 'remove', item.path)}>
+              {slug === 'cart' && <form action={editCart.bind(null, locale, 'remove', item.path, undefined)}>
                 <PendingButton aria-label={`${t.remove} ${item.title}`}>{t.remove}</PendingButton>
               </form>}
             </div>)}
             <p className="price">{t.total} {formatPrice(locale, total)}</p>
             {slug === 'cart' ? <div className="actions">
-              <NavigationLink className="button" href={link('checkout')}>{t.checkout}</NavigationLink>
+              {!stockShortage && <NavigationLink className="button" href={link('checkout')}>{t.checkout}</NavigationLink>}
             </div> : <><p>{t.checkoutNote}</p>
-              <form action={editCart.bind(null, locale, 'complete', undefined)}><PendingButton>{t.complete}</PendingButton></form>
+              <form action={editCart.bind(null, locale, 'complete', undefined, checkoutRevision)}>
+                <PendingButton disabled={stockShortage}>{t.complete}</PendingButton>
+              </form>
+              {stockShortage && <NavigationLink href={link('cart')}>{t.cart}</NavigationLink>}
             </>}
           </> : <p>{t.empty}</p>}
         <NavigationLink href={link('shop')}>{t.shop}</NavigationLink>

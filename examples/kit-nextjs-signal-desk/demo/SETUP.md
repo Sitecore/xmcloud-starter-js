@@ -51,7 +51,7 @@ Set `NEXT_PUBLIC_DEFAULT_SITE_NAME=signal-desk` and provide the environment's Li
    .\scripts\Import-DamAssets.ps1 -ContentHubUrl $demoDamUrl -Checkpoint $demoDamCheckpoint
    ```
 
-   Choose a separate checkpoint for each target sandbox. The [asset manifest and importer guide](asset-copies/README.md) describe the 44 images, tag vocabulary, and how to resume or repair an import. Use the IDs from the new checkpoint for any follow-on DAM reference work.
+   Choose a separate checkpoint for each target sandbox. The [asset manifest and importer guide](asset-copies/README.md) describe the image library, tag vocabulary, and how to resume or repair an import. Use the IDs from the new checkpoint for any follow-on DAM reference work.
 3. In Content Hub, open **Create** as the upload account or impersonate it with an authorized administrator. Submit the verified photos for review and approve them through the sandbox workflow.
 
 ### Connect the SitecoreAI authoring environment to DAM
@@ -75,7 +75,37 @@ Set `NEXT_PUBLIC_DEFAULT_SITE_NAME=signal-desk` and provide the environment's Li
 5. Follow Sitecore's CSP guidance for the Content Hub and rendition hosts, then select **Options → Build and deploy** for the SitecoreAI environment. [SitecoreAI DAM connector setup](https://doc.sitecore.com/sai/en/developers/sitecoreai/sitecore-connect-for-content-hub/enabling-sitecore-cmp-and-dam-in-sitecoreai/enable-the-dam-connector-in-an-environment-deployed-to-sitecoreai.html)
 6. In Page Builder, select the **Storefront Hero** Image field and pick an approved asset from the **Content hub** tab. Verify the image in Preview and after publishing. For images that should come from DAM in the demo, select the corresponding asset from the target sandbox and verify its public rendition and alt text in each locale. The current serialized storefront starts with Media Library references.
 
+### Seed the Content Hub product catalog
+
+From the storefront directory, run this after importing the DAM photos. Use an OAuth account that can create and read Content Hub products, product families, product categories, brands, and catalogs, and read the existing product images.
+
+```powershell
+.\scripts\Import-DamAssets.ps1 -ContentHubUrl $demoDamUrl -ProductCatalog
+```
+
+The [product seed](product-catalog.json) creates one **Signal & Desk** commerce catalog and one brand, plus 25 products, five in each family. Each family links to a matching category and the brand. Each product has a stable SKU, English and Spanish labels and a short description in both languages, and a master image linked to the existing DAM asset. The batch uploads new seed images with bilingual metadata, then links the catalog cover and each family cover as master assets. The seed verifies the category-to-family-to-product paths and reuses matching records on rerun. In Content Hub, open **Products → Commerce catalogs → Signal & Desk** and check the list. Open **Relay Wireless Headphones** to verify an example product and its image. [Content Hub product creation](https://doc.sitecore.com/ch/en/users/content-hub/add-a-product.html)
+
+#### Localized display names
+
+Content Hub stores a shared `ProductName` and a multilingual `ProductLabel`. In the seeded sandbox, the product entity display template uses `ProductName`, so some admin headings show the shared name. The product's **Label** and **Short description** fields show the selected culture. Product families and categories follow the same pattern with their own Name and Label fields.
+
+When connecting the storefront to Content Hub, use `ProductLabel`, `ProductFamilyLabel`, and `ProductCategoryLabel` for public display. Map storefront `en` to `en-US` and `es` to `es-ES`, and use the shared names as fallbacks when a label is missing. Use `ProductNumber` as the SKU across locales. [Content Hub product fields](https://doc.sitecore.com/ch/en/users/content-hub/add-a-product.html)
+
+### Seed the DAM asset collections
+
+After the photo and product seed, run this from the storefront directory. The OAuth account needs permission to create and update collections and read the linked assets.
+
+```powershell
+.\scripts\Import-DamAssets.ps1 -ContentHubUrl $demoDamUrl -Collections
+```
+
+The [collection seed](dam-collections.json) groups existing DAM assets into **Hybrid Meeting Room Essentials** (Product) and **Focused Desk Refresh** (Campaign). The importer verifies each collection, adds missing asset links, and fills in missing covers on rerun. It preserves covers chosen by authors. In **Collections**, check the cover thumbnail beside each collection name and the five asset thumbnails inside each collection.
+
+To demo access, open a collection's **User access** dialog and assign the intended Content Hub user or group a role such as **Reader** or **Contributor**. Their group policy must also grant read access to the relevant assets. The seed leaves sharing and user assignments to the sandbox administrator. [Share collections internally](https://doc.sitecore.com/ch/en/users/content-hub/share-collections-internally.html) · [Collection and asset permissions](https://doc.sitecore.com/ch/en/users/content-hub/user-access-and-permissions.html)
+
 ## 4. Connect the hosted storefront and demo services
+
+The [demo stock seed](stock-seed.json) provides initial quantities by SKU for the simulated checkout. Restart the Node rendering host to reset its inventory. See the [stock demo](../README.md#demo-stock) for the checkout walkthrough and deployment behavior.
 
 | Integration | Setup and verification |
 | --- | --- |

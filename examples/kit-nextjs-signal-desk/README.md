@@ -15,6 +15,12 @@ From this directory, run `npm ci` and `npm run dev`. Visit `http://localhost:300
 
 Cart quantities live in a first-party cookie. Checkout and quote submission show a confirmation without taking payments, creating orders, or storing quote details.
 
+## Demo stock
+
+The [stock seed](demo/stock-seed.json) contains starting quantities for every SKU in the Content Hub catalog seed. Reach Relay from the Shop and complete a demo checkout to see its starting quantity of three decrease. Adding an item to the cart leaves stock available to other shoppers. Checkout checks the complete cart and deducts stock only when every line can be fulfilled. Restart the Node process to restore the starting quantities.
+
+Each rendering process has its own inventory. Vercel instances can show different quantities or reset independently. The current storefront exposes stock for Relay and Anchor. The remaining SKUs are seeded for the planned Content Hub product-page integration.
+
 ## Connect Auth0
 
 Create a Regular Web Application in the demo Auth0 tenant and enable English and Spanish in Universal Login. Add `<app origin>/auth/callback` to Allowed Callback URLs and the English and Spanish storefront home URLs to Allowed Logout URLs. Use the [demo account guide](demo/DEMO-ACCOUNTS.md) to create two consumers and two business buyers in the tenant database connection. Disable public sign-ups for the seeded demo.

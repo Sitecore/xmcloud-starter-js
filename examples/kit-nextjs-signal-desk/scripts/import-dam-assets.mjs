@@ -44,11 +44,20 @@ function json(method, data) {
 
 async function findEntity(definition, property, value) {
   const query = `Definition.Name == "${definition}" AND String("${property}") == ${JSON.stringify(value)}`;
-  const result = await get('/api/entities/query?' + new URLSearchParams({ query, take: '2' }));
+  const result = await queryEntities(query, 2);
   if (!Array.isArray(result.items) || result.items.length > 1) {
     throw new Error('Could not uniquely resolve ' + definition + ' for ' + value);
   }
   return result.items[0];
+}
+
+function queryEntities(query, take) {
+  return get('/api/entities/query?' + new URLSearchParams({ query, take: String(take) }));
+}
+
+async function seedApi(path, method, data) {
+  const result = await request(path, json(method, data));
+  return { location: result.headers.get('location') };
 }
 
 function tagResolver(definition, spanishLabels) {
@@ -123,6 +132,31 @@ async function tagParents(entity) {
   return data.parents;
 }
 
+async function saveTagLinks(route, names, loadTag) {
+  const required = new Map();
+  for (const name of new Set(names)) required.set(name, await loadTag(name));
+
+  // Upload processing can finish after the first metadata write. Reapply only links still missing.
+  for (let attempt = 0; attempt <= 4; attempt += 1) {
+    const entity = await get(route);
+    const parents = await tagParents(entity);
+    const linked = new Set(parents.map(({ href }) => new URL(href, host).pathname));
+    const missing = [...required].filter(([, href]) => !linked.has(new URL(href, host).pathname));
+    if (!missing.length) return;
+    if (attempt === 4) {
+      throw new Error('Could not verify tags on asset ' + entity.id + ': ' + missing.map(([name]) => name).join(', '));
+    }
+    await request(route, json('PUT', {
+      id: entity.id, identifier: entity.identifier, version: entity.version,
+      entitydefinition: entity.entitydefinition, cultures: entity.cultures, properties: {},
+      relations: { TagToAsset: { parents: [...parents, ...missing.map(([, href]) => ({ href }))] } },
+    })).catch((error) => {
+      if (error.http !== 409 && error.http !== 412) throw error;
+    });
+    await delay(4000 * (attempt + 1));
+  }
+}
+
 function findMembers(object, found = new Map()) {
   if (!object || typeof object !== 'object') return found;
   if (requiredFields.includes(object.name)) found.set(object.name, object);
@@ -159,12 +193,13 @@ async function inspectAsset(id) {
   }, null, 2));
 }
 
-async function importPhotos() {
+async function importPhotos(selectedFiles) {
   const root = await realpath(dirname(manifestFile));
   const recorded = JSON.parse(await readFile(manifestFile, 'utf8'));
   if (!Array.isArray(recorded)) throw new Error('Expected a list of assets in the manifest.');
   const spanishLabels = JSON.parse(await readFile(resolve(root, 'dam-tag-labels.es-ES.json'), 'utf8'));
-  const photos = recorded.filter((asset) => asset.altText && (mode !== 'file' || asset.file === value));
+  const photos = recorded.filter((asset) => asset.altText &&
+    (selectedFiles ? selectedFiles.has(asset.file) : mode !== 'file' || asset.file === value));
   if (photos.length === 0) throw new Error('No photo records matched the manifest selection.');
 
   const queue = await Promise.all(photos.map(async (asset) => {
@@ -235,13 +270,22 @@ async function importPhotos() {
         if (existingOnly && !existing.id) throw new Error('No existing asset matched. Update-only mode did not upload a file.');
         if (existing.id) await checkpoint();
         await upload(item, existing, checkpoint);
-        await saveMetadata(asset, existing.id, definitions, loadTag);
-        console.log('Verified metadata and tags:', asset.file, '#' + existing.id);
+      } catch (error) {
+        throw new Error(asset.file + ': ' + error.message);
+      }
+    }
+    // Let Content Hub process the files while the rest of the batch uploads.
+    for (const asset of photos) {
+      const { id } = state.assets[asset.file];
+      try {
+        await saveMetadata(asset, id, definitions, loadTag);
+        console.log('Verified metadata and tags:', asset.file, '#' + id);
       } catch (error) {
         throw new Error(asset.file + ': ' + error.message);
       }
     }
     console.log('Checkpoint:', checkpointFile);
+    return new Map(photos.map(({ file }) => [file, state.assets[file].id]));
   } finally {
     await lock.close();
     await unlink(lockPath);
@@ -333,23 +377,11 @@ async function saveMetadata(asset, id, definitions, loadTag) {
     ]));
     if (Object.keys(missing).length) properties[name] = { ...current, ...missing };
   }
-  const relations = {};
-  const parents = await tagParents(entity);
-  const parentKeys = new Set(parents.map(({ href }) => new URL(href, host).pathname));
-  const added = [];
-  for (const name of new Set(asset.damTags)) {
-    const href = await loadTag(name);
-    const key = new URL(href, host).pathname;
-    if (parentKeys.has(key)) continue;
-    parentKeys.add(key);
-    added.push({ href });
-  }
-  if (added.length) relations.TagToAsset = { parents: [...parents, ...added] };
   // The Content Hub SDK sends the entity identity and only dirty members.
-  if (Object.keys(properties).length || added.length) {
+  if (Object.keys(properties).length) {
     await request(route, json('PUT', {
       id: entity.id, identifier: entity.identifier, version: entity.version,
-      entitydefinition: entity.entitydefinition, cultures: [...new Set([...available, ...cultures])], properties, relations,
+      entitydefinition: entity.entitydefinition, cultures: [...new Set(available)], properties, relations: {},
     }));
   }
   const [saved, savedSpanish] = await Promise.all(locales.map((locale) => get(route + '?culture=' + locale)));
@@ -361,8 +393,7 @@ async function saveMetadata(asset, id, definitions, loadTag) {
       : actual === expectedValue;
     if (!matches) throw new Error('Could not verify ' + name + ' on asset ' + id);
   }
-  for (const { href } of await tagParents(saved)) parentKeys.delete(new URL(href, host).pathname);
-  if (parentKeys.size) throw new Error('Could not verify every tag on asset ' + id);
+  await saveTagLinks(route, asset.damTags, loadTag);
 }
 
 function cultureValue(values, culture) {
@@ -375,6 +406,19 @@ try {
   if (mode === 'inspect') {
     if (!/^[1-9]\d*$/.test(value)) throw new Error('Supply a numeric Content Hub asset ID.');
     await inspectAsset(value);
+  } else if (mode === 'products') {
+    const { seedDamProducts } = await import('./seed-dam-products.mjs');
+    const { brandId, catalogId } = await seedDamProducts({
+      get, query: queryEntities, host: host.origin,
+      importImages: importPhotos,
+      api: seedApi,
+      onProduct: ({ sku, id, assetId }) => console.log('Verified product:', sku, '#' + id, 'DAM image #' + assetId),
+      onCover: ({ entityId, assetId }) => console.log('Verified cover: #' + entityId, 'DAM image #' + assetId),
+    });
+    console.log('Verified commerce catalog #' + catalogId, 'and brand #' + brandId);
+  } else if (mode === 'collections') {
+    const { seedDamCollections } = await import('./seed-dam-collections.mjs');
+    await seedDamCollections({ get, findEntity, query: queryEntities, host: host.origin, api: seedApi, assetManifest: manifestFile });
   } else {
     await importPhotos();
   }

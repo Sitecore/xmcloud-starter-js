@@ -4,7 +4,9 @@ param(
     [string]$File,
     [long]$InspectAssetId,
     [string]$Checkpoint,
-    [switch]$ExistingOnly
+    [switch]$ExistingOnly,
+    [switch]$ProductCatalog,
+    [switch]$Collections
 )
 
 $ErrorActionPreference = 'Stop'
@@ -13,6 +15,9 @@ if ($ContentHubUrl.Scheme -ne 'https' -or $ContentHubUrl.AbsolutePath -ne '/' -o
     throw 'Supply the HTTPS Content Hub origin without a path, credentials, or query.'
 }
 if ($File -and $InspectAssetId) { throw 'Choose an image to import or an asset ID to inspect.' }
+if (($ProductCatalog -or $Collections) -and ($File -or $InspectAssetId -or $ExistingOnly -or ($ProductCatalog -and $Collections))) {
+    throw 'Choose one operation: seed the product catalog, seed collections, import photos, or inspect an asset.'
+}
 $damOrigin = $ContentHubUrl.GetLeftPart([UriPartial]::Authority)
 $damManifest = (Resolve-Path -LiteralPath $Manifest).Path
 if (-not $Checkpoint) {
@@ -65,7 +70,9 @@ try {
     $damArgs = @((Join-Path $PSScriptRoot 'import-dam-assets.mjs'), $damOrigin, $damManifest, $Checkpoint)
     if ($File) { $damArgs += @('file', $File) }
     if ($InspectAssetId) { $damArgs += @('inspect', "$InspectAssetId") }
-    if (-not $File -and -not $InspectAssetId) { $damArgs += @('batch', '-') }
+    if ($ProductCatalog) { $damArgs += @('products', '-') }
+    elseif ($Collections) { $damArgs += @('collections', '-') }
+    elseif (-not $File -and -not $InspectAssetId) { $damArgs += @('batch', '-') }
     if ($ExistingOnly) { $damArgs += '--existing-only' }
     $damToken.access_token | & $damNode @damArgs
     if ($LASTEXITCODE -ne 0) { throw 'The Content Hub operation did not complete. See the message above.' }

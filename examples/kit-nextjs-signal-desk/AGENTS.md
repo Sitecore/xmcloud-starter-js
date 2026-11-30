@@ -19,3 +19,7 @@ For new Signal & Desk demo imagery, keep a reference copy and its marketing meta
 ## Rebuilding the demo
 
 Use [demo/SETUP.md](demo/SETUP.md) as the entry point for a new environment. Update it when adding a demo integration or changing the restore sequence. Record the seed data or script, tenant-specific configuration, and a verification step. For DAM imagery, seed English and Spanish descriptions and alt text, retain the localized titles in the manifest, and reuse the controlled tag vocabulary. Verify one image in both locales and check its linked tags before running a full seed against a new sandbox.
+
+## Demo inventory
+
+Keep [demo/stock-seed.json](demo/stock-seed.json) keyed by Content Hub `ProductNumber` when changing the product seed. Reuse the server-side inventory helper for availability and checkout. Verify that completed checkout deducts stock and restarting the process restores it.

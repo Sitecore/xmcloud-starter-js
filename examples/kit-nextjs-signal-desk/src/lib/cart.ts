@@ -8,20 +8,27 @@ export function parseQuantity(value?: string) {
   return Number.isInteger(quantity) && quantity > 0 && quantity <= 99 ? quantity : 0;
 }
 
-export function parseCart(value?: string): Record<string, number> {
-  if (!value) return {};
+type Cart = { items: Record<string, number>; revision?: string };
+
+export function parseCart(value?: string): Cart {
+  if (!value) return { items: {} };
   const legacyQuantity = parseQuantity(value);
-  if (legacyQuantity) return { [products[0].path]: legacyQuantity };
+  if (legacyQuantity) return { items: { [products[0].path]: legacyQuantity } };
 
   try {
     const cart: unknown = JSON.parse(value);
-    if (!cart || typeof cart !== 'object' || Array.isArray(cart)) return {};
-    return Object.fromEntries(products.flatMap(({ path }) => {
-      const quantity = (cart as Record<string, unknown>)[path];
+    if (!cart || typeof cart !== 'object' || Array.isArray(cart)) return { items: {} };
+    const stored = cart as { items?: Record<string, unknown>; revision?: unknown };
+    const quantities = stored.items ?? cart as Record<string, unknown>;
+    const revision = typeof stored.revision === 'string' && /^[0-9a-f-]{36}$/.test(stored.revision)
+      ? stored.revision : undefined;
+    const items = Object.fromEntries(products.flatMap(({ path }) => {
+      const quantity = quantities[path];
       return typeof quantity === 'number' && parseQuantity(String(quantity)) ? [[path, quantity]] : [];
     }));
+    return { items, revision };
   } catch {
-    return {};
+    return { items: {} };
   }
 }
 

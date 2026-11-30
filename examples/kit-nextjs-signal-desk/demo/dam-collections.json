@@ -1,0 +1,30 @@
+[
+  {
+    "key": "hybrid-meeting-room-essentials",
+    "name": "Hybrid Meeting Room Essentials",
+    "type": "Product",
+    "cover": "catalog-covers/collaboration-cover.png",
+    "description": "Photography for a small hybrid meeting room product feature, including video, room audio, and presentation controls.",
+    "assets": [
+      "products/atlas-video-bar.png",
+      "products/beam-speakerphone.png",
+      "products/cue-meeting-remote.png",
+      "catalog-covers/collaboration-cover.png",
+      "articles/small-meeting-room.png"
+    ]
+  },
+  {
+    "key": "focused-desk-refresh",
+    "name": "Focused Desk Refresh",
+    "type": "Campaign",
+    "cover": "articles/afternoon-desk-reset.png",
+    "description": "Product and lifestyle photography for a home-office refresh campaign across audio, connectivity, and desk lighting.",
+    "assets": [
+      "products/relay-wireless-headphones.png",
+      "products/anchor-usb-c-dock.png",
+      "products/luma-desk-lamp.png",
+      "articles/afternoon-desk-reset.png",
+      "articles/focus-corner.png"
+    ]
+  }
+]

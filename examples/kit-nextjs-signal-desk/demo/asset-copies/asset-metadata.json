@@ -1141,5 +1141,246 @@
     "title": "Signal & Desk Favicon",
     "category": null,
     "existingSource": "demo/dam-theme/signal-desk-favicon.png"
+  },
+  {
+    "file": "catalog-covers/catalog-cover.png",
+    "title": "Signal & Desk Commerce Catalog Cover",
+    "category": "Catalog artwork",
+    "description": "Graphite headphones on a stand, a keyboard, a USB-C dock and an olive lamp on a walnut desk. Cover photograph for the Signal & Desk demo catalog.",
+    "altText": {
+      "en": "Graphite headphones on a stand, a keyboard, a USB-C dock and an olive lamp on a walnut desk",
+      "es-ES": "Auriculares de color grafito en un soporte, teclado, base USB-C y lámpara verde oliva sobre un escritorio de nogal"
+    },
+    "tags": [
+      "product photography",
+      "desk setup"
+    ],
+    "source": "AI-generated demo photography",
+    "descriptionEs": "Auriculares de color grafito en un soporte, teclado, base USB-C y lámpara verde oliva sobre un escritorio de nogal. Fotografía de portada para el catálogo de demostración de Signal & Desk.",
+    "titleEs": "Portada del catálogo de Signal & Desk",
+    "damTags": [
+      "product photography",
+      "desk setup"
+    ]
+  },
+  {
+    "file": "catalog-covers/audio-cover.png",
+    "title": "Personal Audio Family Cover",
+    "category": "Personal audio",
+    "description": "Over-ear headphones, compact walnut speakers and a desktop microphone. Cover photograph for the Signal & Desk demo catalog.",
+    "altText": {
+      "en": "Over-ear headphones, compact walnut speakers and a desktop microphone",
+      "es-ES": "Auriculares circumaurales, altavoces compactos de nogal y micrófono de sobremesa"
+    },
+    "tags": [
+      "audio",
+      "headphones"
+    ],
+    "source": "AI-generated demo photography",
+    "descriptionEs": "Auriculares circumaurales, altavoces compactos de nogal y micrófono de sobremesa. Fotografía de portada para el catálogo de demostración de Signal & Desk.",
+    "titleEs": "Portada de la familia Audio personal",
+    "damTags": [
+      "product photography",
+      "audio",
+      "headphones"
+    ]
+  },
+  {
+    "file": "catalog-covers/collaboration-cover.png",
+    "title": "Video and Meetings Family Cover",
+    "category": "Video and meetings",
+    "description": "Video bar, tabletop speakerphone and webcam in a meeting room. Cover photograph for the Signal & Desk demo catalog.",
+    "altText": {
+      "en": "Video bar, tabletop speakerphone and webcam in a meeting room",
+      "es-ES": "Barra de vídeo, altavoz manos libres de sobremesa y cámara web en una sala de reuniones"
+    },
+    "tags": [
+      "meeting rooms",
+      "hybrid meetings"
+    ],
+    "source": "AI-generated demo photography",
+    "descriptionEs": "Barra de vídeo, altavoz manos libres de sobremesa y cámara web en una sala de reuniones. Fotografía de portada para el catálogo de demostración de Signal & Desk.",
+    "titleEs": "Portada de la familia Vídeo y reuniones",
+    "damTags": [
+      "product photography",
+      "meeting rooms",
+      "hybrid meetings"
+    ]
+  },
+  {
+    "file": "catalog-covers/connectivity-cover.png",
+    "title": "Connectivity and Power Family Cover",
+    "category": "Connectivity and power",
+    "description": "USB-C dock, travel hub and charging station on a limestone and walnut work surface. Cover photograph for the Signal & Desk demo catalog.",
+    "altText": {
+      "en": "USB-C dock, travel hub and charging station on a limestone and walnut work surface",
+      "es-ES": "Base USB-C, concentrador de viaje y estación de carga sobre una superficie de piedra caliza y nogal"
+    },
+    "tags": [
+      "connectivity",
+      "USB-C"
+    ],
+    "source": "AI-generated demo photography",
+    "descriptionEs": "Base USB-C, concentrador de viaje y estación de carga sobre una superficie de piedra caliza y nogal. Fotografía de portada para el catálogo de demostración de Signal & Desk.",
+    "titleEs": "Portada de la familia Conectividad y alimentación",
+    "damTags": [
+      "product photography",
+      "connectivity",
+      "USB-C"
+    ]
+  },
+  {
+    "file": "catalog-covers/ergonomics-cover.png",
+    "title": "Workstation Ergonomics Family Cover",
+    "category": "Workstation ergonomics",
+    "description": "Ergonomic workstation with a raised laptop, monitor arm and olive footrest. Cover photograph for the Signal & Desk demo catalog.",
+    "altText": {
+      "en": "Ergonomic workstation with a raised laptop, monitor arm and olive footrest",
+      "es-ES": "Puesto ergonómico con un portátil elevado, un brazo para monitor y un reposapiés verde oliva"
+    },
+    "tags": [
+      "ergonomics",
+      "desk setup"
+    ],
+    "source": "AI-generated demo photography",
+    "descriptionEs": "Puesto ergonómico con un portátil elevado, un brazo para monitor y un reposapiés verde oliva. Fotografía de portada para el catálogo de demostración de Signal & Desk.",
+    "titleEs": "Portada de la familia Ergonomía del puesto",
+    "damTags": [
+      "product photography",
+      "ergonomics",
+      "desk setup"
+    ]
+  },
+  {
+    "file": "catalog-covers/desk-essentials-cover.png",
+    "title": "Desk Lighting and Accessories Family Cover",
+    "category": "Desk lighting and accessories",
+    "description": "Olive desk lamp lighting a charcoal keyboard and desk mat on a walnut desk. Cover photograph for the Signal & Desk demo catalog.",
+    "altText": {
+      "en": "Olive desk lamp lighting a charcoal keyboard and desk mat on a walnut desk",
+      "es-ES": "Lámpara verde oliva que ilumina un teclado de color carbón y una alfombrilla sobre un escritorio de nogal"
+    },
+    "tags": [
+      "desk lighting",
+      "desk accessories"
+    ],
+    "source": "AI-generated demo photography",
+    "descriptionEs": "Lámpara verde oliva que ilumina un teclado de color carbón y una alfombrilla sobre un escritorio de nogal. Fotografía de portada para el catálogo de demostración de Signal & Desk.",
+    "titleEs": "Portada de la familia Iluminación y accesorios de escritorio",
+    "damTags": [
+      "product photography",
+      "desk lighting",
+      "desk accessories"
+    ]
+  },
+  {
+    "file": "products/relay-call-headset.png",
+    "title": "Relay USB Call Headset",
+    "category": "Personal audio",
+    "description": "Graphite on-ear headset with a boom microphone and a coiled cable. Catalog photograph for the Signal & Desk demo.",
+    "altText": {
+      "en": "Graphite on-ear headset with a boom microphone and a coiled cable",
+      "es-ES": "Auriculares supraaurales de color grafito con micrófono de brazo y cable enrollado"
+    },
+    "tags": [
+      "audio",
+      "headphones"
+    ],
+    "source": "AI-generated demo photography",
+    "descriptionEs": "Auriculares supraaurales de color grafito con micrófono de brazo y cable enrollado. Fotografía de catálogo para la demostración de Signal & Desk.",
+    "titleEs": "Auriculares USB para llamadas Relay",
+    "damTags": [
+      "product photography",
+      "audio",
+      "headphones"
+    ]
+  },
+  {
+    "file": "products/cue-meeting-remote.png",
+    "title": "Cue Meeting Remote",
+    "category": "Video and meetings",
+    "description": "Charcoal presentation remote with tactile buttons on a walnut table. Catalog photograph for the Signal & Desk demo.",
+    "altText": {
+      "en": "Charcoal presentation remote with tactile buttons on a walnut table",
+      "es-ES": "Mando para presentaciones de color carbón con botones táctiles sobre una mesa de nogal"
+    },
+    "tags": [
+      "hybrid meetings",
+      "meeting rooms"
+    ],
+    "source": "AI-generated demo photography",
+    "descriptionEs": "Mando para presentaciones de color carbón con botones táctiles sobre una mesa de nogal. Fotografía de catálogo para la demostración de Signal & Desk.",
+    "titleEs": "Mando para reuniones Cue",
+    "damTags": [
+      "product photography",
+      "hybrid meetings",
+      "meeting rooms"
+    ]
+  },
+  {
+    "file": "products/volt-usb-c-charger.png",
+    "title": "Volt Dual USB-C Charger",
+    "category": "Connectivity and power",
+    "description": "Compact charcoal wall charger with two USB-C ports. Catalog photograph for the Signal & Desk demo.",
+    "altText": {
+      "en": "Compact charcoal wall charger with two USB-C ports",
+      "es-ES": "Cargador de pared compacto de color carbón con dos puertos USB-C"
+    },
+    "tags": [
+      "connectivity",
+      "USB-C"
+    ],
+    "source": "AI-generated demo photography",
+    "descriptionEs": "Cargador de pared compacto de color carbón con dos puertos USB-C. Fotografía de catálogo para la demostración de Signal & Desk.",
+    "titleEs": "Cargador USB-C doble Volt",
+    "damTags": [
+      "product photography",
+      "connectivity",
+      "USB-C"
+    ]
+  },
+  {
+    "file": "products/tilt-vertical-mouse.png",
+    "title": "Tilt Vertical Mouse",
+    "category": "Workstation ergonomics",
+    "description": "Graphite vertical mouse with a scroll wheel on a walnut desk. Catalog photograph for the Signal & Desk demo.",
+    "altText": {
+      "en": "Graphite vertical mouse with a scroll wheel on a walnut desk",
+      "es-ES": "Ratón vertical de color grafito con rueda de desplazamiento sobre un escritorio de nogal"
+    },
+    "tags": [
+      "ergonomics",
+      "desk accessories"
+    ],
+    "source": "AI-generated demo photography",
+    "descriptionEs": "Ratón vertical de color grafito con rueda de desplazamiento sobre un escritorio de nogal. Fotografía de catálogo para la demostración de Signal & Desk.",
+    "titleEs": "Ratón vertical Tilt",
+    "damTags": [
+      "product photography",
+      "ergonomics",
+      "desk accessories"
+    ]
+  },
+  {
+    "file": "products/tray-desk-organizer.png",
+    "title": "Tray Desk Organizer",
+    "category": "Desk lighting and accessories",
+    "description": "Low walnut organizer tray with a dark compartment and a pen. Catalog photograph for the Signal & Desk demo.",
+    "altText": {
+      "en": "Low walnut organizer tray with a dark compartment and a pen",
+      "es-ES": "Bandeja organizadora baja de nogal con un compartimento oscuro y un bolígrafo"
+    },
+    "tags": [
+      "desk accessories",
+      "desk setup"
+    ],
+    "source": "AI-generated demo photography",
+    "descriptionEs": "Bandeja organizadora baja de nogal con un compartimento oscuro y un bolígrafo. Fotografía de catálogo para la demostración de Signal & Desk.",
+    "titleEs": "Organizador de escritorio Tray",
+    "damTags": [
+      "product photography",
+      "desk accessories",
+      "desk setup"
+    ]
   }
 ]
