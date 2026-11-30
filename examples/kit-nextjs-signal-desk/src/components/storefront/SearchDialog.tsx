@@ -1,17 +1,20 @@
 'use client';
 
-import Link from 'next/link';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useEffect, useId, useRef, useState, useTransition } from 'react';
 import { copy, type Locale } from '../../lib/content';
 import type { SearchMatch } from '../../lib/search';
+import { SearchResults } from './SearchResults';
+import { PendingButton } from './PendingButton';
+import { Spinner } from './Spinner';
 
 const dialogCopy = {
   en: { close: 'Close search', starting: 'Type at least two characters to see results.',
-    searching: 'Searching…', product: 'Product', guide: 'Guide', submit: 'View results',
+    searching: 'Searching…', submit: 'View results',
     unavailable: 'Search is temporarily unavailable. Try opening the full results.',
     resultCount: (count: number) => count === 1 ? '1 match' : `${count} matches` },
   es: { close: 'Cerrar búsqueda', starting: 'Escribe al menos dos caracteres para ver los resultados.',
-    searching: 'Buscando…', product: 'Producto', guide: 'Guía', submit: 'Ver resultados',
+    searching: 'Buscando…', submit: 'Ver resultados',
     unavailable: 'La búsqueda no está disponible temporalmente. Prueba a abrir todos los resultados.',
     resultCount: (count: number) => count === 1 ? '1 resultado' : `${count} resultados` },
 };
@@ -23,15 +26,26 @@ export function SearchDialog({ locale }: { locale: Locale }) {
   const trigger = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const id = useId();
+  const router = useRouter();
+  const submitted = useRef(false);
+  const [navigating, startNavigation] = useTransition();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [outcome, setOutcome] = useState<{ key: string; results: SearchMatch[] | null }>();
   const term = query.trim();
   const key = `${locale}:${term}`;
   const current = outcome?.key === key ? outcome : undefined;
+  const searching = term.length >= 2 && !current && !navigating;
 
   useEffect(() => {
-    if (!open || term.length < 2) return;
+    if (!navigating && submitted.current) {
+      submitted.current = false;
+      dialog.current?.close();
+    }
+  }, [navigating]);
+
+  useEffect(() => {
+    if (!open || term.length < 2 || navigating) return;
     const controller = new AbortController();
     const timeout = setTimeout(async () => {
       try {
@@ -48,9 +62,11 @@ export function SearchDialog({ locale }: { locale: Locale }) {
       clearTimeout(timeout);
       controller.abort();
     };
-  }, [key, locale, open, term]);
+  }, [key, locale, navigating, open, term]);
 
   function openSearch() {
+    setQuery('');
+    setOutcome(undefined);
     dialog.current?.showModal();
     setOpen(true);
     input.current?.focus();
@@ -79,8 +95,6 @@ export function SearchDialog({ locale }: { locale: Locale }) {
       }}
       onClose={() => {
         setOpen(false);
-        setQuery('');
-        setOutcome(undefined);
         trigger.current?.focus();
       }}>
       <div className="search-dialog-title">
@@ -88,21 +102,21 @@ export function SearchDialog({ locale }: { locale: Locale }) {
         <button type="button" className="header-icon search-close" aria-label={labels.close}
           onClick={() => dialog.current?.close()}>×</button>
       </div>
-      <form className="lookup" action={`/${locale}/search`} role="search">
+      <form className="lookup" action={`/${locale}/search`} role="search" onSubmit={(event) => {
+        event.preventDefault();
+        if (!term || navigating) return;
+        submitted.current = true;
+        startNavigation(() => router.push(`/${locale}/search?${new URLSearchParams({ q: term })}`));
+      }}>
         <input ref={input} aria-label={t.searchPlaceholder} name="q" type="search"
           placeholder={t.searchPlaceholder} autoComplete="off" maxLength={100} required
           value={query} onChange={(event) => setQuery(event.target.value)} />
-        <button disabled={!term}>{labels.submit}</button>
+        <PendingButton disabled={!term} busy={navigating}>{labels.submit}</PendingButton>
       </form>
-      <p className="search-status" role="status">{status}</p>
-      {current?.results && current.results.length > 0 && <ul className="search-matches">
-        {current.results.map(({ path, kind, title }) => <li key={path}>
-          <Link href={`/${locale}/${path}`} onClick={() => dialog.current?.close()}>
-            <span>{title}</span>
-            <span className="search-kind">{labels[kind]}</span>
-          </Link>
-        </li>)}
-      </ul>}
+      <p className="search-status" role="status">{searching && <Spinner />}{navigating ? t.loading : status}</p>
+      {current?.results && current.results.length > 0 &&
+        <SearchResults locale={locale} results={current.results.slice(0, 4)}
+          onSelect={() => dialog.current?.close()} />}
     </dialog>
   </>;
 }

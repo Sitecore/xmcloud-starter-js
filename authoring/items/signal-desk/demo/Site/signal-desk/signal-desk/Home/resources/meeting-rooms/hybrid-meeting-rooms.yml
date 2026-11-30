@@ -1,0 +1,74 @@
+---
+ID: "6d159193-55c9-4099-b25e-378c850e64e6"
+Parent: "543f20d6-14cd-4610-91e3-90fa4a84899d"
+Template: "a0886284-50e2-4612-aa41-1048547d18ef"
+Path: "/sitecore/content/signal-desk/signal-desk/Home/resources/meeting-rooms/hybrid-meeting-rooms"
+Languages:
+- Language: en
+  Fields:
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
+    Hint: __Display name
+    Value: "A guide to hybrid meeting rooms"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261130T170133Z"
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "A guide to hybrid meeting rooms"
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: "What you need to make a six-person room work for everyone."
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: "A guide to hybrid meeting rooms"
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
+      Hint: SeoDescription
+      Value: "What you need to make a six-person room work for everyone."
+    - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
+      Hint: Image
+      Value: "<image mediaid=\"{17D48D41-BDC2-4A28-A532-38C8D602466F}\" alt=\"A walnut desk with a monitor, keyboard, and graphite headphones\" />"
+    - ID: "643765c1-9379-483f-a3e6-23b8744c9db0"
+      Hint: Body
+      Value: |-
+        Start with the room layout. Put the display where every seat can see it and position a wide-angle camera close to eye level. Check the frame from the two seats nearest the screen.
+        
+        Choose a tabletop microphone or video bar that can pick up someone at the far end of the table. Use a wired network connection for the room system and check that guests can share their screens.
+        
+        Before the first meeting, ask a remote teammate to join. Take turns speaking from each seat, share a document, and check for echo. Leave a short set of join and share instructions by the room controls.
+- Language: es-ES
+  Fields:
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
+    Hint: __Display name
+    Value: "Guía para salas de reuniones híbridas"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261130T170133Z"
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "Guía para salas de reuniones híbridas"
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: "Lo necesario para equipar una sala de seis personas."
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: "Guía para salas de reuniones híbridas"
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
+      Hint: SeoDescription
+      Value: "Lo necesario para equipar una sala de seis personas."
+    - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
+      Hint: Image
+      Value: "<image mediaid=\"{17D48D41-BDC2-4A28-A532-38C8D602466F}\" alt=\"Escritorio de nogal con monitor, teclado y auriculares de color grafito\" />"
+    - ID: "643765c1-9379-483f-a3e6-23b8744c9db0"
+      Hint: Body
+      Value: |-
+        Empieza por la distribución de la sala. Coloca la pantalla donde se vea desde todos los asientos y sitúa la cámara gran angular a la altura de los ojos. Comprueba el encuadre desde los dos asientos más cercanos a la pantalla.
+        
+        Elige un micrófono de mesa o una barra de videoconferencia que capte la voz desde el extremo opuesto de la mesa. Conecta el sistema a la red por cable y comprueba que los invitados puedan compartir su pantalla.
+        
+        Antes de la primera reunión, pide a un compañero que se conecte en remoto. Hablad desde cada asiento, compartid un documento y comprobad si hay eco. Deja unas instrucciones breves junto a los controles.

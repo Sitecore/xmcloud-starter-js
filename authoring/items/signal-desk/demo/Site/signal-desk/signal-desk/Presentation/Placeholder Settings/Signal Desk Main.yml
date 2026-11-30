@@ -1,0 +1,33 @@
+---
+ID: "016cb6a6-e8da-4a06-a087-76d0969c846a"
+Parent: "a85db773-1689-4aeb-bfd8-4daaa85f6680"
+Template: "d2a6884c-04d5-4089-a64e-d27ca9d68d4c"
+Path: "/sitecore/content/signal-desk/signal-desk/Presentation/Placeholder Settings/Signal Desk Main"
+SharedFields:
+- ID: "7256bdab-1fd2-49dd-b205-cb4873d2917c"
+  Hint: Placeholder Key
+  Value: "headless-main"
+- ID: "e391b526-d0c5-439d-803e-17512eae6222"
+  Hint: Allowed Controls
+  Value: |
+    {ECFF0173-AE7A-4FA6-8EF2-E7FFDC63BC42}
+    {6CEA51B9-DB93-41A4-8E13-BC75D774132A}
+    {BD23CA8A-EFE6-4676-BA3E-8A283E725425}
+    {852B118E-0DD0-46BE-9C6C-ACA14E4685B2}
+    {FB19B975-9C4A-47A3-B2B8-7B3837159146}
+    {86D4978C-DA8A-4FFC-96EA-A2B300E9CED0}
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261130T192355Z"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261130T192355Z"

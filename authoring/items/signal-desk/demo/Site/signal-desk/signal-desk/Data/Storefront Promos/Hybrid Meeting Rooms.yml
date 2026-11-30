@@ -1,0 +1,44 @@
+---
+ID: "e9be3677-0868-4849-909a-e7bde81ad7d4"
+Parent: "e8b265b2-b46e-432f-9ccb-a119cfc2b1f9"
+Template: "09a5e3ce-3c53-4905-87ab-cdd8ed5f282d"
+Path: "/sitecore/content/signal-desk/signal-desk/Data/Storefront Promos/Hybrid Meeting Rooms"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261130T200000Z"
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "Equip your next meeting room"
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: "Plan audio and video for everyone at the table and on the call."
+    - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
+      Hint: Image
+      Value: "<image mediaid=\"{B750A84A-ECA0-47E3-8044-5B6607C91BC1}\" alt=\"Meeting room with a large display\" />"
+    - ID: "2926d5d8-5c14-42cb-bd50-290a993a1050"
+      Hint: Action
+      Value: "<link text=\"Explore business services\" linktype=\"internal\" id=\"{124AFBEA-21D5-4DDE-9A4B-67495B244DA3}\" />"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261130T200000Z"
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "Equipa tu próxima sala de reuniones"
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: "Planifica el audio y el vídeo para quienes están en la sala y en la llamada."
+    - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
+      Hint: Image
+      Value: "<image mediaid=\"{B750A84A-ECA0-47E3-8044-5B6607C91BC1}\" alt=\"Sala de reuniones con pantalla grande\" />"
+    - ID: "2926d5d8-5c14-42cb-bd50-290a993a1050"
+      Hint: Action
+      Value: "<link text=\"Ver servicios para empresas\" linktype=\"internal\" id=\"{124AFBEA-21D5-4DDE-9A4B-67495B244DA3}\" />"

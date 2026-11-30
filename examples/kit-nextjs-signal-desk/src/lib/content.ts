@@ -9,12 +9,12 @@ export const sitecoreLanguages: Record<Locale, string> = { en: 'en', es: 'es-ES'
 
 export const copy = {
   en: {
-    shop: 'Shop', guides: 'Guides', business: 'For business', cart: 'Cart', signIn: 'Sign in',
+    loading: 'Loading…',
+    shop: 'Shop', guides: 'Guides', resources: 'Resources', business: 'For business', cart: 'Cart', signIn: 'Sign in',
     signOut: 'Sign out', search: 'Search', searchPlaceholder: 'Search products and guides',
     title: 'Better gear. Better work.', intro: 'Considered audio and workspace essentials for wherever work happens.',
     visitor: 'Workspace essentials', shortlist: 'Featured gear', feature: 'Explore the collection',
-    guide: 'A guide to hybrid meeting rooms', guideIntro: 'What you need to make a six-person room work for everyone.',
-    guideBody: 'Start with a wide-angle camera, a display every seat can see, and a microphone that covers the entire table. Use a wired connection for the room system and test with a remote participant before your first meeting.',
+    noGuides: 'No guides are available yet.',
     product: 'Relay Wireless Headphones', productIntro: 'Quiet focus for calls, commutes, and everything in between.',
     productSpecs: 'Active noise cancellation · Bluetooth multipoint · Up to 32 hours of playback',
     add: 'Add to cart', empty: 'Your cart is empty.', quantity: 'Quantity', remove: 'Remove',
@@ -29,12 +29,12 @@ export const copy = {
     authUnavailable: 'Storefront sign-in is awaiting Auth0 setup.',
   },
   es: {
-    shop: 'Tienda', guides: 'Guías', business: 'Para empresas', cart: 'Carrito', signIn: 'Iniciar sesión',
+    loading: 'Cargando…',
+    shop: 'Tienda', guides: 'Guías', resources: 'Recursos', business: 'Para empresas', cart: 'Carrito', signIn: 'Iniciar sesión',
     signOut: 'Cerrar sesión', search: 'Buscar', searchPlaceholder: 'Busca productos y guías',
     title: 'Mejor equipo. Mejor trabajo.', intro: 'Audio y accesorios de oficina para trabajar desde cualquier lugar.',
     visitor: 'Accesorios de oficina', shortlist: 'Equipo destacado', feature: 'Explorar la colección',
-    guide: 'Guía para salas de reuniones híbridas', guideIntro: 'Lo necesario para equipar una sala de seis personas.',
-    guideBody: 'Empieza con una cámara gran angular, una pantalla visible desde cada asiento y un micrófono con cobertura para toda la mesa. Usa una conexión por cable y haz una prueba con un participante remoto antes de la primera reunión.',
+    noGuides: 'Todavía no hay guías disponibles.',
     product: 'Auriculares inalámbricos Relay', productIntro: 'Concéntrate durante llamadas, viajes y jornadas de trabajo.',
     productSpecs: 'Cancelación activa de ruido · Bluetooth multipunto · Hasta 32 horas de reproducción',
     add: 'Añadir al carrito', empty: 'Tu carrito está vacío.', quantity: 'Cantidad', remove: 'Eliminar',
@@ -50,12 +50,39 @@ export const copy = {
   },
 };
 
-export const productPath = 'shop/relay-headphones';
-export const guidePath = 'guides/hybrid-meeting-rooms';
-export const storefrontPaths = ['', 'shop', productPath, 'guides', guidePath, 'business'];
-export const productSku = 'SD-RELAY-01';
-export const productPrice = 249;
+export type AssetName = 'workspace' | 'relay' | 'anchor';
+type ListingText = { title: string; summary: string; details: string };
+type Listing = Record<Locale, ListingText> & { path: string; asset: AssetName };
+export type Product = Listing & { sku: string; price: number };
 
-export function formatPrice(locale: Locale, quantity = 1) {
-  return Intl.NumberFormat(locale, { currency: 'USD', style: 'currency', maximumFractionDigits: 0 }).format(productPrice * quantity);
+export const products: Product[] = [
+  {
+    path: 'shop/relay-headphones', asset: 'relay', sku: 'SD-RELAY-01', price: 249,
+    en: { title: copy.en.product, summary: copy.en.productIntro, details: copy.en.productSpecs },
+    es: { title: copy.es.product, summary: copy.es.productIntro, details: copy.es.productSpecs },
+  },
+  {
+    path: 'shop/anchor-usb-c-dock', asset: 'anchor', sku: 'SD-ANCHOR-01', price: 179,
+    en: {
+      title: 'Anchor USB-C Dock',
+      summary: 'Connect a display, wired network, and desk accessories to a compatible laptop with one USB-C cable.',
+      details: 'Up to 85 W USB-C charging · One HDMI display up to 4K at 60 Hz · Gigabit Ethernet · Two USB-A ports',
+    },
+    es: {
+      title: 'Estación de conexión USB-C Anchor',
+      summary: 'Conecta una pantalla, una red cableada y accesorios de escritorio a un portátil compatible con un solo cable USB-C.',
+      details: 'Carga USB-C de hasta 85 W · Una pantalla HDMI de hasta 4K a 60 Hz · Gigabit Ethernet · Dos puertos USB-A',
+    },
+  },
+];
+
+export const storefrontPaths = ['', 'shop', ...products.map(({ path }) => path),
+  'resources', 'business'];
+
+export function isGuidePath(path: string) {
+  return /^resources\/[^/]+(?:\/[^/]+)?$/i.test(path);
+}
+
+export function formatPrice(locale: Locale, amount: number) {
+  return Intl.NumberFormat(locale, { currency: 'USD', style: 'currency', minimumFractionDigits: 0 }).format(amount);
 }

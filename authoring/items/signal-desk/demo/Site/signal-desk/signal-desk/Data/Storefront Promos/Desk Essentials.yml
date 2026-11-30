@@ -1,0 +1,44 @@
+---
+ID: "d0f1bf7f-6e88-4187-a16e-a7baba17589c"
+Parent: "e8b265b2-b46e-432f-9ccb-a119cfc2b1f9"
+Template: "09a5e3ce-3c53-4905-87ab-cdd8ed5f282d"
+Path: "/sitecore/content/signal-desk/signal-desk/Data/Storefront Promos/Desk Essentials"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261130T200000Z"
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "Refresh your desk"
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: "Build a setup that keeps your everyday gear within reach."
+    - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
+      Hint: Image
+      Value: "<image mediaid=\"{17D48D41-BDC2-4A28-A532-38C8D602466F}\" alt=\"Walnut desk with headphones and a monitor\" />"
+    - ID: "2926d5d8-5c14-42cb-bd50-290a993a1050"
+      Hint: Action
+      Value: "<link text=\"Explore workspace gear\" linktype=\"internal\" id=\"{8FF68C31-68A0-45FC-9F41-B81758435080}\" />"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261130T200000Z"
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "Renueva tu escritorio"
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: "Organiza tu espacio para tener a mano el equipo que usas a diario."
+    - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
+      Hint: Image
+      Value: "<image mediaid=\"{17D48D41-BDC2-4A28-A532-38C8D602466F}\" alt=\"Escritorio de nogal con auriculares y monitor\" />"
+    - ID: "2926d5d8-5c14-42cb-bd50-290a993a1050"
+      Hint: Action
+      Value: "<link text=\"Ver accesorios de oficina\" linktype=\"internal\" id=\"{8FF68C31-68A0-45FC-9F41-B81758435080}\" />"

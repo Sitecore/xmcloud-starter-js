@@ -1,0 +1,92 @@
+---
+ID: "e8c8a3e6-350b-4d51-8e1d-a9f8823ebbdc"
+Parent: "c3ee503a-5962-4859-9fac-6866ebd0b8af"
+Template: "d6b74325-d390-4274-9954-785657e86465"
+Path: "/sitecore/content/signal-desk/signal-desk/Data/Storefront Hero"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261130T192355Z"
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "Better gear. Better work."
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: "Considered audio and workspace essentials for wherever work happens."
+    - ID: "da9aba54-405f-41e2-a830-624175e06b81"
+      Hint: HeroEyebrow
+      Value: "Workspace essentials"
+    - ID: "11ba8e54-713a-4087-baf1-8e753cdb7aac"
+      Hint: CtaText
+      Value: "Explore the collection"
+    - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
+      Hint: Image
+      Value: "<image mediaid=\"{17D48D41-BDC2-4A28-A532-38C8D602466F}\" alt=\"Walnut desk with headphones and a monitor\" />"
+    - ID: "0a5fb592-e7aa-4148-8de2-675c6224306a"
+      Hint: NewYorkPromotion
+      Value: "Workspace installation in New York."
+    - ID: "c07293d6-0416-45d9-90ff-e367b1e1e85f"
+      Hint: BusinessPromotion
+      Value: "Build your next meeting room."
+    - ID: "bb6608b2-8532-4aff-a538-ee0217069dee"
+      Hint: ConsumerPromotion
+      Value: "Find your focus."
+    - ID: "f58c1add-7ab0-4dff-b4a4-e7603f4aef8e"
+      Hint: HomeOfficePromotion
+      Value: "Find your focus in the home office."
+    - ID: "761d6a96-d3ca-4c52-9be6-c393d96462f2"
+      Hint: HybridWorkerPromotion
+      Value: "Bring your workspace wherever work takes you."
+    - ID: "4f639867-85b6-469c-af4d-da617f08f855"
+      Hint: MeetingRoomPromotion
+      Value: "Plan a hybrid meeting room for six."
+    - ID: "ba72a0cf-4df2-4995-a26e-1a251007e497"
+      Hint: ProcurementPromotion
+      Value: "Equip meeting rooms across your offices."
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261130T192355Z"
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "Mejor equipo. Mejor trabajo."
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: "Audio y accesorios de oficina para trabajar desde cualquier lugar."
+    - ID: "da9aba54-405f-41e2-a830-624175e06b81"
+      Hint: HeroEyebrow
+      Value: "Accesorios de oficina"
+    - ID: "11ba8e54-713a-4087-baf1-8e753cdb7aac"
+      Hint: CtaText
+      Value: "Explorar la colección"
+    - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
+      Hint: Image
+      Value: "<image mediaid=\"{17D48D41-BDC2-4A28-A532-38C8D602466F}\" alt=\"Escritorio de nogal con auriculares y monitor\" />"
+    - ID: "0a5fb592-e7aa-4148-8de2-675c6224306a"
+      Hint: NewYorkPromotion
+      Value: "Instalación de oficinas en Nueva York."
+    - ID: "c07293d6-0416-45d9-90ff-e367b1e1e85f"
+      Hint: BusinessPromotion
+      Value: "Equipa tu próxima sala de reuniones."
+    - ID: "bb6608b2-8532-4aff-a538-ee0217069dee"
+      Hint: ConsumerPromotion
+      Value: "Encuentra tu concentración."
+    - ID: "f58c1add-7ab0-4dff-b4a4-e7603f4aef8e"
+      Hint: HomeOfficePromotion
+      Value: "Concéntrate en tu oficina en casa."
+    - ID: "761d6a96-d3ca-4c52-9be6-c393d96462f2"
+      Hint: HybridWorkerPromotion
+      Value: "Lleva tu oficina contigo adonde trabajes."
+    - ID: "4f639867-85b6-469c-af4d-da617f08f855"
+      Hint: MeetingRoomPromotion
+      Value: "Planifica una sala híbrida para seis personas."
+    - ID: "ba72a0cf-4df2-4995-a26e-1a251007e497"
+      Hint: ProcurementPromotion
+      Value: "Equipa las salas de reuniones de todas tus oficinas."

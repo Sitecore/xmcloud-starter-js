@@ -3,6 +3,13 @@ ID: "b1f42001-1726-464e-a27d-55950c2c226d"
 Parent: "8ff68c31-68a0-45fc-9f41-b81758435080"
 Template: "1cb3e414-22d4-41b2-a959-63984438204b"
 Path: "/sitecore/content/signal-desk/signal-desk/Home/shop/relay-headphones"
+SharedFields:
+- ID: "451b3169-bf46-4efb-b74c-1f00de2f96c4"
+  Hint: Price
+  Value: 249
+- ID: "eac7992a-b9bb-42a3-954c-1dbb13c97da4"
+  Hint: Sku
+  Value: SD-RELAY-01
 Languages:
 - Language: en
   Fields:
@@ -54,3 +61,58 @@ Languages:
     - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
       Hint: __Updated
       Value: 20261130T153028Z
+    - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
+      Hint: Image
+      Value: |
+        <image mediaid="{86D8B3C2-F0FC-43FB-9655-ADAB5EB87468}" alt="Graphite Relay over-ear wireless headphones" />
+- Language: "es-ES"
+  Fields:
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
+    Hint: __Display name
+    Value: Auriculares inalámbricos Relay
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
+      Hint: SeoDescription
+      Value: Concéntrate durante llamadas, viajes y jornadas de trabajo.
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261130T170133Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: Auriculares inalámbricos Relay
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: Auriculares inalámbricos Relay
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "afeed6b0-c250-44be-9f00-021c2bb6672f"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: Concéntrate durante llamadas, viajes y jornadas de trabajo.
+    - ID: "c4597c79-62a5-430b-ae1b-5ab6f6082412"
+      Hint: Specifications
+      Value: |
+        Cancelación activa de ruido
+        Bluetooth multipunto
+        Hasta 32 horas de reproducción
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261130T170207Z
+    - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
+      Hint: Image
+      Value: |
+        <image mediaid="{86D8B3C2-F0FC-43FB-9655-ADAB5EB87468}" alt="Auriculares inalámbricos de diadema Relay de color grafito" />

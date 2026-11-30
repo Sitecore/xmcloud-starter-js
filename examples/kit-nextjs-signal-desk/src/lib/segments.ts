@@ -10,9 +10,9 @@ export const segments = {
     es: { message: 'Lleva tu oficina contigo adonde trabajes.', cta: 'Ver equipos de oficina' },
   },
   meeting_room_buyer: {
-    audience: 'business_buyer', field: 'MeetingRoomPromotion', path: 'guides/hybrid-meeting-rooms',
-    en: { message: 'Plan a hybrid meeting room for six.', cta: 'Read the meeting room guide' },
-    es: { message: 'Planifica una sala híbrida para seis personas.', cta: 'Leer la guía de salas' },
+    audience: 'business_buyer', field: 'MeetingRoomPromotion', path: 'resources/meeting-rooms',
+    en: { message: 'Plan a hybrid meeting room for six.', cta: 'Explore meeting room resources' },
+    es: { message: 'Planifica una sala híbrida para seis personas.', cta: 'Ver recursos para salas de reuniones' },
   },
   multi_site_procurement: {
     audience: 'business_buyer', field: 'ProcurementPromotion', path: 'business',

@@ -1,0 +1,50 @@
+---
+ID: "543f20d6-14cd-4610-91e3-90fa4a84899d"
+Parent: "101448be-1b78-42ec-beac-4f70a85224fa"
+Template: "29caa682-0bfd-46ed-b1b5-1cea03380fde"
+Path: "/sitecore/content/signal-desk/signal-desk/Home/resources/meeting-rooms"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261130T171647Z"
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "Meeting Rooms"
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: "Plan and equip meeting rooms for people in the room and on the call."
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: "Meeting Rooms"
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
+      Hint: SeoDescription
+      Value: "Plan and equip meeting rooms for people in the room and on the call."
+    - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
+      Hint: Image
+      Value: "<image mediaid=\"{B750A84A-ECA0-47E3-8044-5B6607C91BC1}\" alt=\"Six-seat meeting room with a conference microphone and a wall display\" />"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261130T171647Z"
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "Salas de reuniones"
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: "Planifica y equipa salas para quienes están presentes y quienes se conectan en remoto."
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: "Salas de reuniones"
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
+      Hint: SeoDescription
+      Value: "Planifica y equipa salas para quienes están presentes y quienes se conectan en remoto."
+    - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
+      Hint: Image
+      Value: "<image mediaid=\"{B750A84A-ECA0-47E3-8044-5B6607C91BC1}\" alt=\"Sala de reuniones para seis personas con micrófono de conferencia y pantalla\" />"

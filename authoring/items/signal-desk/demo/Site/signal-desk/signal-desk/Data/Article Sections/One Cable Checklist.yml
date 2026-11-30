@@ -1,0 +1,32 @@
+---
+ID: "313bd27b-03ea-4eb3-91cb-f4ede55a55e7"
+Parent: "a36ba8eb-2dbb-44ba-a388-d911d280bc83"
+Template: "0efb5993-09fb-4614-883d-f335e84b874a"
+Path: "/sitecore/content/signal-desk/signal-desk/Data/Article Sections/One Cable Checklist"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261130T200000Z"
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "Before you plug in"
+    - ID: "2ee41810-2d3e-4457-aab3-a6239c5d7e4f"
+      Hint: SectionBody
+      Value: "<p>Check what your laptop supports through USB-C before choosing a dock.</p><ul><li>Confirm display support and maximum resolution.</li><li>Compare the dock’s power delivery with your laptop’s requirements.</li><li>List the peripherals you want to leave connected.</li></ul>"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261130T200000Z"
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "Antes de conectar el equipo"
+    - ID: "2ee41810-2d3e-4457-aab3-a6239c5d7e4f"
+      Hint: SectionBody
+      Value: "<p>Comprueba qué admite el puerto USB-C de tu portátil antes de elegir una base.</p><ul><li>Confirma la compatibilidad con monitores y la resolución máxima.</li><li>Compara la potencia de la base con la que necesita tu portátil.</li><li>Anota los periféricos que quieres dejar conectados.</li></ul>"

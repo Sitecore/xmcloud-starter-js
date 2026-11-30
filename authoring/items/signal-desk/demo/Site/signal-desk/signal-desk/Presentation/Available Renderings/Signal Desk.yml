@@ -1,0 +1,30 @@
+---
+ID: "5ffa6805-cec3-44bd-b069-2e5fe515cbc8"
+Parent: "85025e7b-066e-4644-908a-04aa23969dc7"
+Template: "76da0a8d-fc7e-42b2-af1e-205b49e43f98"
+Path: "/sitecore/content/signal-desk/signal-desk/Presentation/Available Renderings/Signal Desk"
+SharedFields:
+- ID: "715ae6c0-71c8-4744-ab4f-65362d20ad65"
+  Hint: Renderings
+  Value: |
+    {ECFF0173-AE7A-4FA6-8EF2-E7FFDC63BC42}
+    {6CEA51B9-DB93-41A4-8E13-BC75D774132A}
+    {BD23CA8A-EFE6-4676-BA3E-8A283E725425}
+    {852B118E-0DD0-46BE-9C6C-ACA14E4685B2}
+    {FB19B975-9C4A-47A3-B2B8-7B3837159146}
+    {86D4978C-DA8A-4FFC-96EA-A2B300E9CED0}
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261130T192355Z"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261130T192355Z"

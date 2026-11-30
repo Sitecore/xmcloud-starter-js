@@ -1,0 +1,20 @@
+---
+ID: "af73d02a-1f40-4526-9d85-68c35031b65d"
+Parent: "4d59c501-2c82-41c1-a20d-472beb117deb"
+Template: "fe5dd826-48c6-436d-b87a-7c4210c7413b"
+Path: "/sitecore/media library/Project/signal-desk/signal-desk/Storefront"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261130T170133Z"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261130T170133Z"

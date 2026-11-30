@@ -1,7 +1,8 @@
 {
   "namespace": "SignalDesk.DemoContent",
   "references": [
-    "SignalDesk.Structure"
+    "SignalDesk.Structure",
+    "SignalDesk.Media"
   ],
   "items": {
     "path": "demo",

@@ -1,0 +1,14 @@
+{
+  "namespace": "SignalDesk.Media",
+  "items": {
+    "path": "media",
+    "includes": [
+      {
+        "name": "StorefrontMedia",
+        "path": "/sitecore/media library/Project/signal-desk/signal-desk/Storefront",
+        "scope": "ItemAndDescendants",
+        "allowedPushOperations": "CreateAndUpdate"
+      }
+    ]
+  }
+}

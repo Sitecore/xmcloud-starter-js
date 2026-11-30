@@ -1,0 +1,72 @@
+---
+ID: "101448be-1b78-42ec-beac-4f70a85224fa"
+Parent: "ed09f427-a513-4a05-9d46-477b2f4f64d5"
+Template: "bb51e036-d2f8-4d67-a4e8-c60a65f9858f"
+Path: "/sitecore/content/signal-desk/signal-desk/Home/resources"
+SharedFields:
+- ID: "1172f251-dad4-4efb-a329-0c63500e4f1e"
+  Hint: __Masters
+  Value: "{29CAA682-0BFD-46ED-B1B5-1CEA03380FDE}"
+Languages:
+- Language: en
+  Fields:
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
+    Hint: __Display name
+    Value: "Resources"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "04bf00db-f5fb-41f7-8ab7-22408372a981"
+      Hint: __Final Renderings
+      Value: |
+        <r xmlns:p="p" xmlns:s="s" p:p="1">
+          <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}">
+            <r uid="{D7AA950B-A35C-4234-AF22-80A3BF772D00}" p:before="*" s:ds="{101448BE-1B78-42EC-BEAC-4F70A85224FA}" s:id="{6CEA51B9-DB93-41A4-8E13-BC75D774132A}" s:ph="headless-main" />
+          </d>
+        </r>
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261130T170133Z"
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "Resources"
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: "Practical guides for choosing workspace gear and setting up hybrid meeting rooms."
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: "Resources"
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
+      Hint: SeoDescription
+      Value: "Practical guides for choosing workspace gear and setting up hybrid meeting rooms."
+- Language: es-ES
+  Fields:
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
+    Hint: __Display name
+    Value: "Recursos"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "04bf00db-f5fb-41f7-8ab7-22408372a981"
+      Hint: __Final Renderings
+      Value: |
+        <r xmlns:p="p" xmlns:s="s" p:p="1">
+          <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}">
+            <r uid="{D7AA950B-A35C-4234-AF22-80A3BF772D00}" p:before="*" s:ds="{101448BE-1B78-42EC-BEAC-4F70A85224FA}" s:id="{6CEA51B9-DB93-41A4-8E13-BC75D774132A}" s:ph="headless-main" />
+          </d>
+        </r>
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261130T170133Z"
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "Recursos"
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: "Guías prácticas para elegir equipos de oficina y preparar salas de reuniones híbridas."
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: "Recursos"
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
+      Hint: SeoDescription
+      Value: "Guías prácticas para elegir equipos de oficina y preparar salas de reuniones híbridas."

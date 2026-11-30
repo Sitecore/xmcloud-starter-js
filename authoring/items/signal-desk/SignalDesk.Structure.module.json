@@ -8,6 +8,18 @@
         "path": "/sitecore/templates/Project/Signal Desk",
         "scope": "ItemAndDescendants",
         "allowedPushOperations": "CreateAndUpdate"
+      },
+      {
+        "name": "Renderings",
+        "path": "/sitecore/layout/Renderings/Project/Signal Desk",
+        "scope": "ItemAndDescendants",
+        "allowedPushOperations": "CreateAndUpdate"
+      },
+      {
+        "name": "Placeholders",
+        "path": "/sitecore/layout/Placeholder Settings/Project/Signal Desk",
+        "scope": "ItemAndDescendants",
+        "allowedPushOperations": "CreateAndUpdate"
       }
     ]
   }

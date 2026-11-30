@@ -2,6 +2,7 @@ import { createEditingConfigRouteHandler } from '@sitecore-content-sdk/nextjs/ro
 import type { NextRequest } from 'next/server';
 import { packages } from '../../../../../package-lock.json';
 import { editingPreflight } from '../../../../lib/editing-preflight';
+import { storefrontComponents } from '../../../../lib/storefront-renderings';
 
 const metadata = {
   packages: Object.fromEntries(
@@ -10,7 +11,10 @@ const metadata = {
       .map(([path, entry]) => [path.replace('node_modules/', ''), 'version' in entry ? entry.version : '']),
   ),
 };
-const handlers = createEditingConfigRouteHandler({ components: new Map(), metadata });
+const handlers = createEditingConfigRouteHandler({
+  components: storefrontComponents,
+  metadata,
+});
 
 export function GET(request: NextRequest) {
   return process.env.SITECORE_EDITING_SECRET ? handlers.GET(request) : new Response(null, { status: 404 });
