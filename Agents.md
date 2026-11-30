@@ -442,17 +442,9 @@ For comprehensive coding standards and patterns, refer to:
 
 ## Git Workflow
 
-This repository uses **DMZ git workflow**:
+For the `rdl21/xmcloud-starter-js` demo fork, create feature branches from the latest `main` and open pull requests directly against `main`. Review and squash-merge the PR. Vercel tracks `main` for production.
 
-- **`main` branch**: Always clean and deployable (never commit directly)
-- **`dmz` branch**: Validation layer where PRs are merged
-- **Feature branches**: Created from `main`, PRs target `dmz`
-
-**Key Rules:**
-1. Always create feature branches from latest `main`
-2. Create PRs to `dmz` (not `main`)
-3. Use Squash and merge only
-4. Ensure branch is based on latest `main` before creating PR
+The upstream workflow uses `dmz` as an integration branch, similar to a `develop` branch, before bringing validated changes into `main`. The existing DMZ workflows apply when working with that branch.
 
 ## Quick Decision Tree
 
