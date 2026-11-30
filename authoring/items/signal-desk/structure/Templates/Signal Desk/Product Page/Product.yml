@@ -1,0 +1,13 @@
+---
+ID: "054d0047-2001-459d-97e3-c6a300558cda"
+Parent: "1cb3e414-22d4-41b2-a959-63984438204b"
+Template: "e269fbb5-3750-427a-9149-7aa950b49301"
+Path: "/sitecore/templates/Project/Signal Desk/Product Page/Product"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261130T120000Z

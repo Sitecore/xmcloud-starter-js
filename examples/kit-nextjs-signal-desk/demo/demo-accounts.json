@@ -1,0 +1,22 @@
+[
+  {
+    "emailAlias": "signal-desk-home-office",
+    "role": "consumer",
+    "app_metadata": { "demo_segment": "home_office" }
+  },
+  {
+    "emailAlias": "signal-desk-hybrid-worker",
+    "role": "consumer",
+    "app_metadata": { "demo_segment": "hybrid_worker" }
+  },
+  {
+    "emailAlias": "signal-desk-meeting-rooms",
+    "role": "business_buyer",
+    "app_metadata": { "demo_segment": "meeting_room_buyer" }
+  },
+  {
+    "emailAlias": "signal-desk-procurement",
+    "role": "business_buyer",
+    "app_metadata": { "demo_segment": "multi_site_procurement" }
+  }
+]

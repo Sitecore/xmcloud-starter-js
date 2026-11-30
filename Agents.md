@@ -11,6 +11,10 @@ This repository contains **XM Cloud Front End Application Starter Kits** - a col
 - `xmcloud.build.json` - Primary configuration for XM Cloud deployment
 - `.cursor/rules/` - Detailed coding standards and patterns (see below)
 
+### SitecoreAI tenant work
+
+Before doing remote SitecoreAI work for Signal & Desk, read the [SitecoreAI operations runbook](docs/sitecoreai-operations.md). It identifies the demo authoring environment and covers Developer MCP, site provisioning, and scoped Content Serialization. If this chat exposes Sitecore documentation only, check Developer MCP through the local Codex app server using the saved OAuth connection. A successful `list_sites` call through that path was verified on this workstation.
+
 ### Project structure (per Next.js starter)
 
 Each Next.js starter under `examples/*` uses this layout under `src/`. All of these exist in the repository.

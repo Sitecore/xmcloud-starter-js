@@ -1,0 +1,14 @@
+{
+  "namespace": "SignalDesk.Structure",
+  "items": {
+    "path": "structure",
+    "includes": [
+      {
+        "name": "Templates",
+        "path": "/sitecore/templates/Project/Signal Desk",
+        "scope": "ItemAndDescendants",
+        "allowedPushOperations": "CreateAndUpdate"
+      }
+    ]
+  }
+}
