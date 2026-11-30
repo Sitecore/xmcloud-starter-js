@@ -4,6 +4,8 @@ This repository contains multiple Next.js Starter Kits, and an Angular starter k
 
 [Deploying SitecoreAI](https://doc.sitecore.com/xmc/en/developers/xm-cloud/deploying-xm-cloud.html)
 
+To rebuild the bilingual Signal & Desk demo in your own environment, start with the [Signal & Desk setup guide](examples/kit-nextjs-signal-desk/demo/SETUP.md).
+
 ## Table of Contents
 
 - [Repository Overview](#repository-overview)

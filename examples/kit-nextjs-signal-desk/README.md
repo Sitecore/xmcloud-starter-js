@@ -2,6 +2,8 @@
 
 A bilingual workspace and AV demo storefront with one SitecoreAI site and a shared catalog for consumers and business buyers.
 
+Use the [demo setup guide](demo/SETUP.md) to rebuild the storefront, restore SitecoreAI content, and seed and connect Content Hub DAM in a new environment.
+
 ## Run locally
 
 From this directory, run `npm ci` and `npm run dev`. Visit `http://localhost:3000/en` or `http://localhost:3000/es`. The bundled content works without service credentials.
