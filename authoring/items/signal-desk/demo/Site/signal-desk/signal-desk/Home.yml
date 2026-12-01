@@ -1,10 +1,16 @@
-﻿---
+---
 ID: "ed09f427-a513-4a05-9d46-477b2f4f64d5"
 Parent: "b783ba2d-546a-499b-8b68-2f635e6a7c91"
 Template: "58baa2dd-5acd-4255-9d60-b24179756ef0"
 Path: "/sitecore/content/signal-desk/signal-desk/Home"
 BranchID: "45cf9f42-b3ac-4412-aab9-f8441c7e448e"
 SharedFields:
+- ID: "f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e"
+  Hint: __Renderings
+  Value: |
+    <r>
+      <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
+    </r>
 - ID: "c7c26117-dbb1-42b2-ab5e-f7223845cca3"
   Hint: __Thumbnail
   Value: |
@@ -22,9 +28,9 @@ Languages:
       Value: |
         <r xmlns:p="p" xmlns:s="s" p:p="1">
           <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}">
-            <r uid="{4CEDCDDF-F20B-414C-8677-C2AB0DE91997}" p:before="*" s:ds="{E8C8A3E6-350B-4D51-8E1D-A9F8823EBBDC}" s:id="{ECFF0173-AE7A-4FA6-8EF2-E7FFDC63BC42}" s:ph="headless-main" />
-            <r uid="{131056AD-36D6-1AC4-3CAA-0236472B9101}" p:after="*" s:ds="{2756C56A-2569-40BD-8010-798EB6E5D83B}" s:id="{A2BB3198-28A4-8703-943E-65DEB39F5C7D}" s:ph="headless-footer" />
-            <r uid="{78467833-0495-410E-A382-BBC2CA425F49}" p:after="r[@uid='{131056AD-36D6-1AC4-3CAA-0236472B9101}']" s:ds="{086AA6A9-9E2E-4D71-A143-787A0A8FFF37}" s:id="{105A89A5-2BDC-4A7D-8E57-1541482D45A1}" s:ph="headless-footer" />
+            <r uid="{4CEDCDDF-F20B-414C-8677-C2AB0DE91997}" p:before="*" s:ds="{E8C8A3E6-350B-4D51-8E1D-A9F8823EBBDC}" s:id="{ECFF0173-AE7A-4FA6-8EF2-E7FFDC63BC42}" s:ph="signal-desk-main" />
+            <r uid="{131056AD-36D6-1AC4-3CAA-0236472B9101}" p:after="*" s:ds="{2756C56A-2569-40BD-8010-798EB6E5D83B}" s:id="{A2BB3198-28A4-8703-943E-65DEB39F5C7D}" s:ph="signal-desk-footer" />
+            <r uid="{78467833-0495-410E-A382-BBC2CA425F49}" p:after="r[@uid='{131056AD-36D6-1AC4-3CAA-0236472B9101}']" s:ds="{086AA6A9-9E2E-4D71-A143-787A0A8FFF37}" s:id="{105A89A5-2BDC-4A7D-8E57-1541482D45A1}" s:ph="signal-desk-footer" />
           </d>
         </r>
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
@@ -57,9 +63,9 @@ Languages:
       Value: |
         <r xmlns:p="p" xmlns:s="s" p:p="1">
           <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}">
-            <r uid="{4CEDCDDF-F20B-414C-8677-C2AB0DE91997}" p:before="*" s:ds="{E8C8A3E6-350B-4D51-8E1D-A9F8823EBBDC}" s:id="{ECFF0173-AE7A-4FA6-8EF2-E7FFDC63BC42}" s:ph="headless-main" />
-            <r uid="{131056AD-36D6-1AC4-3CAA-0236472B9101}" p:after="*" s:ds="{2756C56A-2569-40BD-8010-798EB6E5D83B}" s:id="{A2BB3198-28A4-8703-943E-65DEB39F5C7D}" s:ph="headless-footer" />
-            <r uid="{78467833-0495-410E-A382-BBC2CA425F49}" p:after="r[@uid='{131056AD-36D6-1AC4-3CAA-0236472B9101}']" s:ds="{086AA6A9-9E2E-4D71-A143-787A0A8FFF37}" s:id="{105A89A5-2BDC-4A7D-8E57-1541482D45A1}" s:ph="headless-footer" />
+            <r uid="{4CEDCDDF-F20B-414C-8677-C2AB0DE91997}" p:before="*" s:ds="{E8C8A3E6-350B-4D51-8E1D-A9F8823EBBDC}" s:id="{ECFF0173-AE7A-4FA6-8EF2-E7FFDC63BC42}" s:ph="signal-desk-main" />
+            <r uid="{131056AD-36D6-1AC4-3CAA-0236472B9101}" p:after="*" s:ds="{2756C56A-2569-40BD-8010-798EB6E5D83B}" s:id="{A2BB3198-28A4-8703-943E-65DEB39F5C7D}" s:ph="signal-desk-footer" />
+            <r uid="{78467833-0495-410E-A382-BBC2CA425F49}" p:after="r[@uid='{131056AD-36D6-1AC4-3CAA-0236472B9101}']" s:ds="{086AA6A9-9E2E-4D71-A143-787A0A8FFF37}" s:id="{105A89A5-2BDC-4A7D-8E57-1541482D45A1}" s:ph="signal-desk-footer" />
           </d>
         </r>
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"

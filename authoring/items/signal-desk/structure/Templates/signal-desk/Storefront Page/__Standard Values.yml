@@ -1,0 +1,32 @@
+---
+ID: "733a1e36-14e7-4ab9-9f60-cf0e5b527166"
+Parent: "bb51e036-d2f8-4d67-a4e8-c60a65f9858f"
+Template: "bb51e036-d2f8-4d67-a4e8-c60a65f9858f"
+Path: /sitecore/templates/Project/signal-desk/Storefront Page/__Standard Values
+SharedFields:
+- ID: "f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e"
+  Hint: __Renderings
+  Value: |
+    <r>
+      <d
+        id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}"
+        l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
+    </r>
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261130T152557Z
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "2a3e5ea0-da17-4957-b447-f1189ca801e3"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261130T153244Z

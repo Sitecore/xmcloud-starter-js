@@ -1,0 +1,20 @@
+---
+ID: "e8fbbf70-22d0-754d-983c-2542f17c2d0f"
+Parent: "09eb6fd2-659c-0240-40b4-ae02a3f421ed"
+Template: "e269fbb5-3750-427a-9149-7aa950b49301"
+Path: "/sitecore/templates/Project/signal-desk/Featured Product Parameters/Catalog"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261201T002023Z"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261201T002023Z"

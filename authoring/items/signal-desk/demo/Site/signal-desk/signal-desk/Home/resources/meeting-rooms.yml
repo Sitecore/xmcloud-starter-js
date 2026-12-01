@@ -3,6 +3,13 @@ ID: "543f20d6-14cd-4610-91e3-90fa4a84899d"
 Parent: "101448be-1b78-42ec-beac-4f70a85224fa"
 Template: "29caa682-0bfd-46ed-b1b5-1cea03380fde"
 Path: "/sitecore/content/signal-desk/signal-desk/Home/resources/meeting-rooms"
+SharedFields:
+- ID: "f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e"
+  Hint: __Renderings
+  Value: |
+    <r>
+      <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
+    </r>
 Languages:
 - Language: en
   Versions:

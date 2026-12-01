@@ -3,6 +3,13 @@ ID: "1f07c2be-9e33-4c0c-af94-1b31fb7269c9"
 Parent: "ed09f427-a513-4a05-9d46-477b2f4f64d5"
 Template: "bb51e036-d2f8-4d67-a4e8-c60a65f9858f"
 Path: "/sitecore/content/signal-desk/signal-desk/Home/search"
+SharedFields:
+- ID: "f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e"
+  Hint: __Renderings
+  Value: |
+    <r>
+      <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
+    </r>
 Languages:
 - Language: en
   Fields:

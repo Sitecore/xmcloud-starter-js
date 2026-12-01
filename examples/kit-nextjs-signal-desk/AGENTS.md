@@ -34,8 +34,12 @@ Reuse the storefront quantity selector for product detail and cart forms. Produc
 
 ## Commerce pages
 
+Register new Page Builder renderings in the site's Signal Desk category under Available Renderings and allow them in the intended placeholder settings. Keep the grouping checkbox enabled on the parent Available Renderings item. Verify that the category appears and that the rendering can be added in English and Spanish.
+
+Use the collection-provisioned `Project/signal-desk` folders for custom rendering definitions, templates, and placeholder settings. Register the three root settings in the Signal & Desk Storefront Layout. Preserve item IDs when reorganizing presentation definitions so existing layouts and template references still resolve.
+
 Use `readCatalogProduct` for server-side product details cached by SKU and locale. Set `CONTENT_HUB_PRODUCT_CACHE_SECONDS` on the rendering host to control revalidation. Keep availability and cart calculations outside this cache. Verify that repeat requests for the same SKU and locale reuse the cached lookup.
 
 Use `getShopPage` to resolve up to 12 cards per request, with the same category filter for the first and subsequent requests. Keep search and sitemap queries lightweight. Connected products use public Content Hub master renditions. Verify pagination, category resets, and the reserved image slot for a product without a public rendition.
 
-Reuse the shared Sitecore Product Details page and the common `/{locale}/shop/{sku}/{display-name-slug}` path builder. Content Hub owns product facts. Store editorial product and article selections on rendering datasource items so authors can change them in the Page Builder Content tab. Verify each card resolves its reference in both languages. Use the Headless Layout's `headless-main` and `headless-footer` roots around the fixed UI on Shop, Product Details, Search, and Cart. Verify that both roots have nonempty editor chrome IDs as well as testable drop zones in Page Builder. See the [Page Builder workflow](README.md#page-builder-demo-component-catalog).
+Reuse the shared Sitecore Product Details page and the common `/{locale}/shop/{sku}/{display-name-slug}` path builder. Content Hub owns product facts. Store editorial product and article selections on rendering datasource items so authors can change them in the Page Builder Content tab. Verify each card resolves its reference in both languages. Use `signal-desk-header`, `signal-desk-main`, and `signal-desk-footer` for the storefront roots. Verify the editor chrome and test component insertion in Page Builder. See the [Page Builder workflow](README.md#page-builder-demo-component-catalog).

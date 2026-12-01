@@ -1,0 +1,13 @@
+---
+ID: "2762fe07-2a20-4797-b550-ee601b1508af"
+Parent: "bb51e036-d2f8-4d67-a4e8-c60a65f9858f"
+Template: "e269fbb5-3750-427a-9149-7aa950b49301"
+Path: "/sitecore/templates/Project/signal-desk/Storefront Page/SEO"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261130T120000Z

@@ -183,8 +183,11 @@ export default async function Page({ params, searchParams }: PageProps) {
     cta: promoCta, href: link(promoPath),
   };
   const layoutRoute = page?.layout.sitecore.route;
-  const renderPlaceholder = (name: string) => {
+  const renderPlaceholder = (region: 'header' | 'main' | 'footer') => {
     if (!layoutRoute || !page) return null;
+    const key = `signal-desk-${region}`;
+    const legacyKey = `headless-${region}`;
+    const name = key in layoutRoute.placeholders || !(legacyKey in layoutRoute.placeholders) ? key : legacyKey;
     const configured = layoutRoute.placeholders[name]?.some((component) =>
       'componentName' in component && storefrontComponents.has(component.componentName));
     return configured || preview?.mode.isEditing
@@ -192,11 +195,12 @@ export default async function Page({ params, searchParams }: PageProps) {
         passThroughComponentProps={{ heroDefaults, resourceListing }} />
       : null;
   };
-  const primaryContent = renderPlaceholder('headless-main');
-  const bottomContent = renderPlaceholder('headless-footer');
+  const primaryContent = renderPlaceholder('main');
+  const bottomContent = renderPlaceholder('footer');
 
   const storefront = (
     <Storefront locale={locale} path={slug} audience={audience} quantity={quantity}>
+      {renderPlaceholder('header')}
       {commercePage && primaryContent}
       {slug === '' && <>
         {primaryContent ?? <StorefrontHero fields={heroFields} heroDefaults={heroDefaults} />}
@@ -292,7 +296,7 @@ export default async function Page({ params, searchParams }: PageProps) {
             </>}
         </div>
       </section>{primaryContent}</>}
-      {commercePage && bottomContent}
+      {slug !== '' && bottomContent}
       {!preview && <DemoAnalytics locale={locale} page={slug || 'home'} visitorId={visitorId} segment={segment} signal={signal} />}
     </Storefront>
   );

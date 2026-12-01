@@ -1,0 +1,30 @@
+---
+ID: "bacd21a7-3771-4ebf-809e-8c5499fab977"
+Parent: "d813181f-ab43-4b02-a5ce-a57e2e2a8d29"
+Template: "e4e11508-04a4-4b0b-a263-5201f811c9cd"
+Path: "/sitecore/layout/Layouts/Project/signal-desk/Storefront Layout"
+SharedFields:
+- ID: "80334869-86dc-4472-aa89-44cf1b2f6c9b"
+  Hint: Placeholders
+  Value: |
+    {32677829-BB06-48A7-A024-4B38128E608B}
+    {016CB6A6-E8DA-4A06-A087-76D0969C846A}
+    {0FBD0FE0-CD59-4509-A121-C95A38333B1E}
+- ID: "a036b2bc-ba04-44f6-a75f-bae6cd242abf"
+  Hint: Path
+  Value: /Views/SXA JSS/SXA JSS Layout.cshtml
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261130T230000Z"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261130T230000Z"

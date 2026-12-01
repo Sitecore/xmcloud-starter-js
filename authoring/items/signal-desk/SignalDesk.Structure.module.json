@@ -5,19 +5,41 @@
     "includes": [
       {
         "name": "Templates",
-        "path": "/sitecore/templates/Project/Signal Desk",
+        "path": "/sitecore/templates/Project/signal-desk",
         "scope": "ItemAndDescendants",
+        "rules": [
+          { "path": "/Headless Site", "scope": "Ignored" },
+          { "path": "/Headless Tenant", "scope": "Ignored" },
+          { "path": "/JSS Settings", "scope": "Ignored" },
+          { "path": "/Page", "scope": "Ignored" },
+          { "path": "/Page Design Folder", "scope": "Ignored" },
+          { "path": "/Page Designs", "scope": "Ignored" },
+          { "path": "/Partial Design Folder", "scope": "Ignored" },
+          { "path": "/Partial Designs", "scope": "Ignored" }
+        ],
+        "allowedPushOperations": "CreateAndUpdate"
+      },
+      {
+        "name": "PageLayout",
+        "path": "/sitecore/templates/Project/signal-desk/Page/__Standard Values",
+        "scope": "SingleItem",
         "allowedPushOperations": "CreateAndUpdate"
       },
       {
         "name": "Renderings",
-        "path": "/sitecore/layout/Renderings/Project/Signal Desk",
+        "path": "/sitecore/layout/Renderings/Project/signal-desk",
         "scope": "ItemAndDescendants",
         "allowedPushOperations": "CreateAndUpdate"
       },
       {
         "name": "Placeholders",
-        "path": "/sitecore/layout/Placeholder Settings/Project/Signal Desk",
+        "path": "/sitecore/layout/Placeholder Settings/Project/signal-desk",
+        "scope": "ItemAndDescendants",
+        "allowedPushOperations": "CreateAndUpdate"
+      },
+      {
+        "name": "Layouts",
+        "path": "/sitecore/layout/Layouts/Project/signal-desk",
         "scope": "ItemAndDescendants",
         "allowedPushOperations": "CreateAndUpdate"
       }

@@ -4,6 +4,12 @@ Parent: "ed09f427-a513-4a05-9d46-477b2f4f64d5"
 Template: "bb51e036-d2f8-4d67-a4e8-c60a65f9858f"
 Path: "/sitecore/content/signal-desk/signal-desk/Home/resources"
 SharedFields:
+- ID: "f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e"
+  Hint: __Renderings
+  Value: |
+    <r>
+      <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
+    </r>
 - ID: "1172f251-dad4-4efb-a329-0c63500e4f1e"
   Hint: __Masters
   Value: "{29CAA682-0BFD-46ED-B1B5-1CEA03380FDE}"
@@ -21,7 +27,7 @@ Languages:
       Value: |
         <r xmlns:p="p" xmlns:s="s" p:p="1">
           <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}">
-            <r uid="{D7AA950B-A35C-4234-AF22-80A3BF772D00}" p:before="*" s:ds="{101448BE-1B78-42EC-BEAC-4F70A85224FA}" s:id="{6CEA51B9-DB93-41A4-8E13-BC75D774132A}" s:ph="headless-main" />
+            <r uid="{D7AA950B-A35C-4234-AF22-80A3BF772D00}" p:before="*" s:ds="{101448BE-1B78-42EC-BEAC-4F70A85224FA}" s:id="{6CEA51B9-DB93-41A4-8E13-BC75D774132A}" s:ph="signal-desk-main" />
           </d>
         </r>
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
@@ -52,7 +58,7 @@ Languages:
       Value: |
         <r xmlns:p="p" xmlns:s="s" p:p="1">
           <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}">
-            <r uid="{D7AA950B-A35C-4234-AF22-80A3BF772D00}" p:before="*" s:ds="{101448BE-1B78-42EC-BEAC-4F70A85224FA}" s:id="{6CEA51B9-DB93-41A4-8E13-BC75D774132A}" s:ph="headless-main" />
+            <r uid="{D7AA950B-A35C-4234-AF22-80A3BF772D00}" p:before="*" s:ds="{101448BE-1B78-42EC-BEAC-4F70A85224FA}" s:id="{6CEA51B9-DB93-41A4-8E13-BC75D774132A}" s:ph="signal-desk-main" />
           </d>
         </r>
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"

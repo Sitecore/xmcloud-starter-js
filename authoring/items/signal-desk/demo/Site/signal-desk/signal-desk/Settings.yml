@@ -1,4 +1,4 @@
-﻿---
+---
 ID: "ec6e2a4a-c29d-4886-a39b-c31948213d30"
 Parent: "b783ba2d-546a-499b-8b68-2f635e6a7c91"
 Template: "cf4bc9a4-460a-4549-af9d-d456b40577e4"
@@ -40,7 +40,7 @@ SharedFields:
   Value: 2000
 - ID: "c8d002f9-9518-4c5e-9baa-6617e13f0797"
   Hint: LayoutPath
-  Value: "{96E5F4BA-A2CF-4A4C-A4E7-64DA88226362}"
+  Value: "{BACD21A7-3771-4EBF-809E-8C5499FAB977}"
 - ID: "d0ce707c-342f-4c02-ac0a-edb21346dde4"
   Hint: SupportedLanguages
   Value: "{AF584191-45C9-4201-8740-5409F4CF8BDD}|{5707E785-C007-47E9-8ACA-903E6DD23C9A}"
