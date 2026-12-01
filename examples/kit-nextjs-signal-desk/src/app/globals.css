@@ -7,16 +7,17 @@
   --green: #d6ed9b;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Segoe UI", system-ui, sans-serif;
 }
 
-* { box-sizing: border-box; }
 body { margin: 0; }
-a { color: inherit; text-decoration: none; }
-a:hover { text-decoration: underline; text-underline-offset: .2em; }
-:focus-visible { outline: 3px solid #64802b; outline-offset: 4px; }
-button, input { font: inherit; }
-button, .button {
+.signal-desk-storefront { font-family: "Segoe UI", system-ui, sans-serif; }
+:where(.signal-desk-storefront) * { box-sizing: border-box; }
+:where(.signal-desk-storefront) a { color: inherit; text-decoration: none; }
+:where(.signal-desk-storefront) a:hover { text-decoration: underline; text-underline-offset: .2em; }
+:where(.signal-desk-storefront) :focus-visible { outline: 3px solid #64802b; outline-offset: 4px; }
+:where(.signal-desk-storefront) :is(button, input) { font: inherit; }
+:where(.signal-desk-storefront) button:where(.header-icon),
+:where(.signal-desk-storefront) .button {
   background: var(--ink);
   border: 1px solid var(--ink);
   border-radius: .5rem;
@@ -26,7 +27,8 @@ button, .button {
   font-weight: 650;
   padding: .75rem 1.15rem;
 }
-button:hover, .button:hover { filter: brightness(1.16); }
+:where(.signal-desk-storefront) button:where(.header-icon):hover,
+:where(.signal-desk-storefront) .button:hover { filter: brightness(1.16); }
 .spinner {
   display: inline-block;
   flex: none;
@@ -71,11 +73,11 @@ button[data-pending] .pending-button-label { opacity: 0; }
   .spinner { animation: none; }
   .navigation-status { animation-duration: 0s; }
 }
-h1, h2, h3 { line-height: 1.05; letter-spacing: -.045em; margin: 0; }
-h1 { font-size: clamp(2.5rem, 6.5vw, 5.7rem); overflow-wrap: anywhere; }
-h2 { font-size: clamp(1.8rem, 4vw, 3.2rem); }
-h3 { font-size: 1.3rem; }
-p { line-height: 1.55; }
+:where(.signal-desk-storefront) :is(h1, h2, h3) { line-height: 1.05; letter-spacing: -.045em; margin: 0; }
+:where(.signal-desk-storefront) h1 { font-size: clamp(2.5rem, 6.5vw, 5.7rem); overflow-wrap: anywhere; }
+:where(.signal-desk-storefront) h2 { font-size: clamp(1.8rem, 4vw, 3.2rem); }
+:where(.signal-desk-storefront) h3 { font-size: 1.3rem; }
+:where(.signal-desk-storefront) p { line-height: 1.55; }
 .shell { width: min(100% - 2.5rem, 80rem); margin-inline: auto; }
 .topbar {
   display: grid;

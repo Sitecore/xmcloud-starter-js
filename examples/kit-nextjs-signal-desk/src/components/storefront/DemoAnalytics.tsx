@@ -58,7 +58,7 @@ export function DemoAnalytics({ locale, page, visitorId, segment, signal }: {
   }, [signature]);
 
   if (!enabled || !contextId || !siteName) return null;
-  return <button type="button" onClick={() => {
+  return <button className="button" type="button" onClick={() => {
     sessionStorage.setItem(consentKey, 'yes');
     void report();
   }}>{locale === 'en' ? 'Enable demo analytics' : 'Activar analítica de demostración'}</button>;

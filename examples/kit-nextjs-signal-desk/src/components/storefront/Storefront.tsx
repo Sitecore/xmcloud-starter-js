@@ -53,7 +53,7 @@ export function Storefront({ locale, path, audience, quantity, children }: {
     { section: 'business', label: t.business },
   ];
   return (
-    <>
+    <div className="signal-desk-storefront">
       <header className="shell topbar">
         <BrandLink locale={locale} />
         <nav className="primary-nav" aria-label={locale === 'en' ? 'Main navigation' : 'Navegación principal'}>
@@ -86,7 +86,7 @@ export function Storefront({ locale, path, audience, quantity, children }: {
         <NavigationLink href={`/${locale}/business`}>{t.business}</NavigationLink>
         <NavigationLink href={`/${locale}/resources`}>{t.resources}</NavigationLink>
       </footer>
-    </>
+    </div>
   );
 }
 

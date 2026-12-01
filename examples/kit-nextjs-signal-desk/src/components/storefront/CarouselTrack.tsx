@@ -19,8 +19,8 @@ export function CarouselTrack({ children, spanish }: { children: ReactNode; span
 
   return <section className="demo-carousel" aria-label={labels.gallery}>
     <div className="demo-carousel-controls">
-      <button type="button" aria-label={labels.previous} onClick={() => move(-1)}>‹</button>
-      <button type="button" aria-label={labels.next} onClick={() => move(1)}>›</button>
+      <button className="button" type="button" aria-label={labels.previous} onClick={() => move(-1)}>‹</button>
+      <button className="button" type="button" aria-label={labels.next} onClick={() => move(1)}>›</button>
     </div>
     <div className="demo-carousel-track" ref={track} tabIndex={0} role="group" aria-label={labels.gallery}>
       {children}
