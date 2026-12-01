@@ -9,11 +9,26 @@ import { SearchDialog } from './SearchDialog';
 
 type Audience = Awaited<ReturnType<typeof getAudience>>;
 
-export function Asset({ fields, kind, eager, category, editing }: {
+function BrandLink({ locale }: { locale: Locale }) {
+  return <NavigationLink className="wordmark" href={`/${locale}`}>
+    <Image src="/images/signal-desk-logo.svg" alt="Signal & Desk" width={132} height={25} unoptimized />
+  </NavigationLink>;
+}
+
+export function CartIcon() {
+  return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M3 4h2l2.4 10.4a1 1 0 0 0 1 .8h9.1a1 1 0 0 0 1-.8L20 7H6" />
+    <circle cx="9" cy="19" r="1" /><circle cx="17" cy="19" r="1" />
+  </svg>;
+}
+
+export function Asset({ fields, kind, eager, category, editing, image: suppliedImage }: {
   fields: CmsFields; kind?: AssetName; eager?: boolean; category?: boolean; editing?: boolean;
+  image?: { src: string; alt: string };
 }) {
   const image = readImage(fields);
-  const src = image?.src ?? (kind && `/images/${kind}.webp`);
+  const src = suppliedImage?.src ?? image?.src ?? (kind && `/images/${kind}.webp`);
   const editableImage = editing ? fields?.Image as ImageField | undefined : undefined;
   if (!src && !editableImage) return null;
   const fitIcon = category && image?.width && image.height && image.width / image.height < 1.25;
@@ -21,8 +36,8 @@ export function Asset({ fields, kind, eager, category, editing }: {
   return (
     <div className={`asset ${variant}`.trimEnd()}>
       {editableImage ? <SitecoreImage field={editableImage} className="editable-asset-image" />
-        : src && <Image src={src} alt={image?.alt ?? ''} fill
-          unoptimized={Boolean(image)} preload={eager} sizes="(max-width: 720px) 100vw, 55vw" />}
+        : src && <Image src={src} alt={suppliedImage?.alt || image?.alt || ''} fill
+          unoptimized={Boolean(suppliedImage || image)} preload={eager} sizes="(max-width: 720px) 100vw, 55vw" />}
     </div>
   );
 }
@@ -32,27 +47,32 @@ export function Storefront({ locale, path, audience, quantity, children }: {
 }) {
   const t = copy[locale];
   const alternate = locale === 'en' ? 'es' : 'en';
+  const navigation = [
+    { section: 'shop', label: t.shop },
+    { section: 'resources', label: t.resources },
+    { section: 'business', label: t.business },
+  ];
   return (
     <>
       <header className="shell topbar">
-        <NavigationLink className="wordmark" href={`/${locale}`}>Signal<span> &amp; </span>Desk</NavigationLink>
-        <nav aria-label={locale === 'en' ? 'Main navigation' : 'Navegación principal'}>
-          <NavigationLink href={`/${locale}/shop`}>{t.shop}</NavigationLink>
-          <NavigationLink href={`/${locale}/resources`}>{t.resources}</NavigationLink>
-          <NavigationLink href={`/${locale}/business`}>{t.business}</NavigationLink>
+        <BrandLink locale={locale} />
+        <nav className="primary-nav" aria-label={locale === 'en' ? 'Main navigation' : 'Navegación principal'}>
+          {navigation.map(({ section, label }) => (
+            <NavigationLink key={section} href={`/${locale}/${section}`}
+              aria-current={path === section ? 'page' : path.startsWith(`${section}/`) ? 'location' : undefined}>
+              {label}
+            </NavigationLink>
+          ))}
         </nav>
         <div className="tools">
           <SearchDialog locale={locale} />
-          <NavigationLink href={`/${alternate}${path ? '/' + path : ''}`} hrefLang={alternate} lang={alternate}
+          <NavigationLink className="header-language" href={`/${alternate}${path ? '/' + path : ''}`} hrefLang={alternate} lang={alternate}
             aria-label={alternate === 'es' ? 'Español' : 'English'}>{alternate.toUpperCase()}</NavigationLink>
-          {auth && <a href={authLink(locale, audience !== 'guest')}>{audience === 'guest' ? t.signIn : t.signOut}</a>}
+          {auth && <a className="header-account" href={authLink(locale, audience !== 'guest')}>{audience === 'guest' ? t.signIn : t.signOut}</a>}
           <NavigationLink href={`/${locale}/cart`} className="header-cart"
+            aria-current={path === 'cart' ? 'page' : undefined}
             aria-label={quantity > 0 ? `${t.cart} (${quantity})` : t.cart}>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M3 4h2l2.4 10.4a1 1 0 0 0 1 .8h9.1a1 1 0 0 0 1-.8L20 7H6" />
-              <circle cx="9" cy="19" r="1" /><circle cx="17" cy="19" r="1" />
-            </svg>
+            <CartIcon />
             <span className="cart-label">{t.cart}</span>
             {quantity > 0 && <span className="count" aria-hidden="true">{quantity}</span>}
           </NavigationLink>
@@ -62,7 +82,7 @@ export function Storefront({ locale, path, audience, quantity, children }: {
         {children}
       </main>
       <footer className="shell footer">
-        <NavigationLink className="wordmark" href={`/${locale}`}>Signal<span> &amp; </span>Desk</NavigationLink>
+        <BrandLink locale={locale} />
         <NavigationLink href={`/${locale}/business`}>{t.business}</NavigationLink>
         <NavigationLink href={`/${locale}/resources`}>{t.resources}</NavigationLink>
       </footer>
@@ -70,9 +90,9 @@ export function Storefront({ locale, path, audience, quantity, children }: {
   );
 }
 
-export function ListingCard({ locale, path, asset, fields, title, price, kind, summary, editing }: {
+export function ListingCard({ locale, path, asset, fields, title, price, kind, summary, editing, image }: {
   locale: Locale; path: string; asset?: AssetName; fields: CmsFields; title: string; price?: number;
-  kind?: 'category' | 'article'; summary?: string; editing?: boolean;
+  kind?: 'category' | 'article'; summary?: string; editing?: boolean; image?: { src: string; alt: string };
 }) {
   if (editing) {
     const titleField = readEditableText(fields, 'Title');
@@ -98,7 +118,7 @@ export function ListingCard({ locale, path, asset, fields, title, price, kind, s
   }
 
   return <NavigationLink className="card" href={`/${locale}/${path}`}>
-    <Asset fields={fields} kind={asset} />
+    <Asset fields={fields} kind={asset} image={image} />
     <div className="card-copy"><h3>{title}</h3>{price !== undefined && <span>{formatPrice(locale, price)}</span>}</div>
   </NavigationLink>;
 }

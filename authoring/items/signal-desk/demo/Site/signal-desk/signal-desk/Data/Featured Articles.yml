@@ -1,0 +1,24 @@
+---
+ID: "971f430a-967b-4da8-9c47-3fd15edf5a9e"
+Parent: "c3ee503a-5962-4859-9fac-6866ebd0b8af"
+Template: "a87a00b1-e6db-45ab-8b54-636fec3b5523"
+Path: "/sitecore/content/signal-desk/signal-desk/Data/Featured Articles"
+SharedFields:
+- ID: "1172f251-dad4-4efb-a329-0c63500e4f1e"
+  Hint: __Masters
+  Value: "{C17A4194-59F7-4CD6-B11D-2B4F81889097}"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261201T011500Z"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261201T011500Z"

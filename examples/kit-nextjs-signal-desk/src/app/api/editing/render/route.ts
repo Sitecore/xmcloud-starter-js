@@ -1,6 +1,6 @@
 import { createEditingRenderRouteHandlers } from '@sitecore-content-sdk/nextjs/route-handler';
 import type { NextRequest } from 'next/server';
-import { isGuidePath, isLocale, sitecoreLanguages, storefrontPaths } from '../../../../lib/content';
+import { commercePages, isGuidePath, isLocale, sitecoreLanguages, storefrontPaths } from '../../../../lib/content';
 import { editingPreflight } from '../../../../lib/editing-preflight';
 
 const handlers = createEditingRenderRouteHandlers({});
@@ -22,7 +22,9 @@ export function GET(request: NextRequest) {
   if (isLocale(segments[0] ?? '') || segments[0] === sitecoreLanguages.es) segments.shift();
   if (segments[0]?.toLowerCase() === 'home') segments.shift();
   const path = segments.join('/');
-  if (!storefrontPaths.includes(path) && !isGuidePath(path)) return new Response(null, { status: 404 });
+  if (!storefrontPaths.includes(path) && !commercePages.includes(path) && !isGuidePath(path)) {
+    return new Response(null, { status: 404 });
+  }
 
   return createEditingRenderRouteHandlers({
     resolvePageUrl: () => path ? `/${locale}/${path}` : `/${locale}`,

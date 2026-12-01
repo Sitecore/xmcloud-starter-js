@@ -1,0 +1,26 @@
+---
+ID: "2756c56a-2569-40bd-8010-798eb6e5d83b"
+Parent: "55129b7b-e574-44f0-8e0e-eb6248ec4909"
+Template: "8580525b-ee90-4410-aa9e-1896cd62f0cd"
+Path: "/sitecore/content/signal-desk/signal-desk/Data/Featured Products/Relay Wireless Headphones"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261201T011500Z"
+    - ID: "ffb7fbd9-254d-4ad0-b3be-570aa39ffe95"
+      Hint: ProductSku
+      Value: "SD-RELAY-01"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261201T011500Z"
+    - ID: "ffb7fbd9-254d-4ad0-b3be-570aa39ffe95"
+      Hint: ProductSku
+      Value: "SD-RELAY-01"

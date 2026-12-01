@@ -24,7 +24,8 @@ export function SearchResults({ locale, results, onSelect }: {
             <strong>{result.title}</strong>
             <p>{result.description}</p>
           </div>
-          {result.kind === 'product' && <span className="search-result-price">{formatPrice(locale, result.price)}</span>}
+          {result.kind === 'product' && result.price !== undefined &&
+            <span className="search-result-price">{formatPrice(locale, result.price)}</span>}
         </NavigationLink>
       </li>
     ))}

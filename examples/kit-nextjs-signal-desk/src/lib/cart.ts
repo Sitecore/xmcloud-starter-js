@@ -1,11 +1,12 @@
 import { cookies } from 'next/headers';
-import { products } from './content';
+import { productPrice, productSku, products } from './products';
 
 export const cartCookie = 'signal-desk-cart';
+export const maxCartQuantity = 99;
 
 export function parseQuantity(value?: string) {
   const quantity = Number(value);
-  return Number.isInteger(quantity) && quantity > 0 && quantity <= 99 ? quantity : 0;
+  return Number.isInteger(quantity) && quantity > 0 && quantity <= maxCartQuantity ? quantity : 0;
 }
 
 type Cart = { items: Record<string, number>; revision?: string };
@@ -13,7 +14,7 @@ type Cart = { items: Record<string, number>; revision?: string };
 export function parseCart(value?: string): Cart {
   if (!value) return { items: {} };
   const legacyQuantity = parseQuantity(value);
-  if (legacyQuantity) return { items: { [products[0].path]: legacyQuantity } };
+  if (legacyQuantity) return { items: { [products[0].sku]: legacyQuantity } };
 
   try {
     const cart: unknown = JSON.parse(value);
@@ -22,10 +23,13 @@ export function parseCart(value?: string): Cart {
     const quantities = stored.items ?? cart as Record<string, unknown>;
     const revision = typeof stored.revision === 'string' && /^[0-9a-f-]{36}$/.test(stored.revision)
       ? stored.revision : undefined;
-    const items = Object.fromEntries(products.flatMap(({ path }) => {
-      const quantity = quantities[path];
-      return typeof quantity === 'number' && parseQuantity(String(quantity)) ? [[path, quantity]] : [];
-    }));
+    const items: Record<string, number> = {};
+    for (const [key, quantity] of Object.entries(quantities)) {
+      const sku = key.startsWith('shop/') ? productSku(key) : key;
+      if (!sku || productPrice(sku) === undefined ||
+          typeof quantity !== 'number' || !parseQuantity(String(quantity))) continue;
+      items[sku] = Math.min(maxCartQuantity, (items[sku] ?? 0) + quantity);
+    }
     return { items, revision };
   } catch {
     return { items: {} };

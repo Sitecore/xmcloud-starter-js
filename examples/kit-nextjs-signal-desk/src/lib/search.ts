@@ -1,6 +1,6 @@
 import type { Locale } from './content';
-import { products } from './content';
-import { getCmsFields, getGuides, readImage, readProduct } from './sitecore';
+import { listProducts, productSku } from './products';
+import { getGuides, readImage } from './sitecore';
 
 type SearchMatchFields = {
   path: string;
@@ -10,27 +10,30 @@ type SearchMatchFields = {
 };
 
 export type SearchMatch = SearchMatchFields & (
-  { kind: 'product'; sku: string; price: number } | { kind: 'guide' }
+  { kind: 'product'; sku: string; price?: number } | { kind: 'guide' }
 );
 
 export async function findMatches(locale: Locale, term: string) {
   if (!term) return [];
-  const [indexed, guides, ...productEntries] = await Promise.all([
+  const [indexed, guides, products] = await Promise.all([
     searchSitecore(locale, term),
     getGuides(locale),
-    ...products.map(async (product): Promise<SearchMatch> => {
-      const fields = await getCmsFields(locale, product.path);
-      const { path, title, summary, sku, price, asset } = readProduct(product, locale, fields);
-      return { path, title, description: summary, sku, price, kind: 'product',
-        imageSrc: readImage(fields)?.src ?? `/images/${asset}.webp` };
-    }),
-  ] as const);
+    listProducts(locale),
+  ]);
+  const productEntries = products.map(({ path, title, summary, sku, price, asset, image }) => ({
+    path, title, description: summary, sku, price, kind: 'product' as const,
+    imageSrc: image?.src ?? (asset && `/images/${asset}.webp`),
+  }));
   const entries: SearchMatch[] = [...productEntries, ...guides.map(({ path, title, summary, fields }) => ({
     path, title, kind: 'guide' as const, description: summary, imageSrc: readImage(fields)?.src,
   }))];
   if (indexed) {
     const matches = new Map(entries.map((entry) => [`/${locale}/${entry.path}`, entry]));
-    return indexed.flatMap((path) => matches.get(path) ?? []);
+    const bySku = new Map(productEntries.map((entry) => [entry.sku, entry]));
+    return [...new Set(indexed.flatMap((path) => {
+      const sku = path.startsWith(`/${locale}/`) ? productSku(path.slice(locale.length + 2)) : undefined;
+      return matches.get(path) ?? (sku ? bySku.get(sku) : undefined) ?? [];
+    }))];
   }
   const words = term.toLocaleLowerCase(locale).split(/\s+/);
   return entries.filter((entry) => {

@@ -20,12 +20,19 @@ async function request(path, options = {}) {
   if (host.protocol !== 'https:' || url.origin !== host.origin || url.username || url.password) {
     throw new Error('Content Hub returned an unexpected API origin.');
   }
-  const response = await fetch(url, {
-    ...options,
-    redirect: 'error',
-    headers: { Authorization: 'Bearer ' + accessToken, Accept: 'application/json', ...options.headers },
-    signal: AbortSignal.timeout(60_000),
-  });
+  let response;
+  for (let attempt = 0; ; attempt++) {
+    response = await fetch(url, {
+      ...options,
+      redirect: 'error',
+      headers: { Authorization: 'Bearer ' + accessToken, Accept: 'application/json', ...options.headers },
+      signal: AbortSignal.timeout(60_000),
+    });
+    if (response.status !== 429 || attempt >= 5 || !['products', 'public-links'].includes(mode)) break;
+    const wait = Number(response.headers.get('retry-after')) * 1000 || 5000 * (attempt + 1);
+    await response.body?.cancel();
+    await delay(Math.min(wait, 60_000));
+  }
   if (!response.ok) {
     const requestId = response.headers.get('x-request-id') ?? response.headers.get('cf-ray');
     const error = new Error([options.method ?? 'GET', url.pathname, 'HTTP', response.status,
@@ -416,6 +423,14 @@ try {
       onCover: ({ entityId, assetId }) => console.log('Verified cover: #' + entityId, 'DAM image #' + assetId),
     });
     console.log('Verified commerce catalog #' + catalogId, 'and brand #' + brandId);
+    const { seedDamPublicLinks } = await import('./seed-dam-public-links.mjs');
+    await seedDamPublicLinks({ get, query: queryEntities, api: seedApi, host: host.origin });
+  } else if (mode === 'public-links') {
+    const { seedDamPublicLinks } = await import('./seed-dam-public-links.mjs');
+    const counts = await seedDamPublicLinks({
+      get, query: queryEntities, api: seedApi, host: host.origin, sku: value === '-' ? undefined : value,
+    });
+    if (counts.pending || counts.missing) process.exitCode = 1;
   } else if (mode === 'collections') {
     const { seedDamCollections } = await import('./seed-dam-collections.mjs');
     await seedDamCollections({ get, findEntity, query: queryEntities, host: host.origin, api: seedApi, assetManifest: manifestFile });

@@ -1,0 +1,28 @@
+---
+ID: "1f07c2be-9e33-4c0c-af94-1b31fb7269c9"
+Parent: "ed09f427-a513-4a05-9d46-477b2f4f64d5"
+Template: "bb51e036-d2f8-4d67-a4e8-c60a65f9858f"
+Path: "/sitecore/content/signal-desk/signal-desk/Home/search"
+Languages:
+- Language: en
+  Fields:
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
+    Hint: __Display name
+    Value: "Search"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "Search"
+- Language: es-ES
+  Fields:
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
+    Hint: __Display name
+    Value: "Buscar"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "Buscar"

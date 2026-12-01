@@ -4,30 +4,43 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { randomUUID } from 'node:crypto';
 import { getAudience } from '../../lib/auth';
-import { cartCookie, parseCart, parseQuantity } from '../../lib/cart';
-import { isLocale, products } from '../../lib/content';
+import { cartCookie, maxCartQuantity, parseCart, parseQuantity } from '../../lib/cart';
+import { isLocale } from '../../lib/content';
+import { listProducts, resolveProduct } from '../../lib/products';
 import { availableStock, completeStockCheckout } from '../../lib/demo-inventory';
 
-export async function editCart(locale: string, operation: 'add' | 'remove' | 'complete', path?: string, checkoutRevision?: string) {
+export async function editCart(
+  locale: string, operation: 'add' | 'update' | 'remove' | 'complete',
+  sku: string | undefined, checkoutRevision: string | undefined, data: FormData,
+) {
   if (!isLocale(locale)) return;
   const jar = await cookies();
   const { items: cart, revision } = parseCart(jar.get(cartCookie)?.value);
   if (operation === 'complete') {
     if (!checkoutRevision || (revision && revision !== checkoutRevision)) redirect(`/${locale}/cart`);
-    const lines = products.flatMap(({ path, sku }) => cart[path] ? [{ sku, quantity: cart[path] }] : []);
+    const lines = Object.entries(cart).map(([sku, quantity]) => ({ sku, quantity }));
     if (!lines.length) redirect(`/${locale}/cart`);
+    const catalog = await listProducts(locale);
+    const sellable = new Set(catalog.filter(product => product.price !== undefined).map(product => product.sku));
+    if (lines.some(line => !sellable.has(line.sku))) redirect(`/${locale}/cart?stock=1`);
     if (!completeStockCheckout(checkoutRevision, lines)) redirect(`/${locale}/cart?stock=1`);
     jar.delete(cartCookie);
     redirect(`/${locale}/checkout?complete=1`);
   }
-  if (operation === 'add') {
-    const product = products.find((entry) => entry.path === path);
-    if (!product) return;
-    const quantity = Math.min((cart[product.path] ?? 0) + 1, 99);
-    if (quantity > availableStock(product.sku)) redirect(`/${locale}/${product.path}?stock=1`);
-    cart[product.path] = quantity;
+  if (operation === 'add' || operation === 'update') {
+    if (operation === 'update' && (!sku || !cart[sku])) redirect(`/${locale}/cart`);
+    const product = sku && await resolveProduct(sku, locale);
+    if (!product || product.price === undefined) redirect(`/${locale}/cart?stock=1`);
+    const selection = data.get('quantity');
+    const selected = typeof selection === 'string' ? parseQuantity(selection) : 0;
+    const quantity = operation === 'add' ? (cart[product.sku] ?? 0) + selected : selected;
+    if (!selected || quantity > Math.min(availableStock(product.sku), maxCartQuantity)) {
+      const path = operation === 'add' ? product.path : 'cart';
+      redirect(`/${locale}/${path}?stock=1`);
+    }
+    cart[product.sku] = quantity;
   }
-  if (operation === 'remove' && path) delete cart[path];
+  if (operation === 'remove' && sku) delete cart[sku];
   if (!Object.keys(cart).length) {
     jar.delete(cartCookie);
   } else {

@@ -1,0 +1,28 @@
+---
+ID: "5423cc75-aa84-417f-bc70-802a89ffac72"
+Parent: "ed09f427-a513-4a05-9d46-477b2f4f64d5"
+Template: "bb51e036-d2f8-4d67-a4e8-c60a65f9858f"
+Path: "/sitecore/content/signal-desk/signal-desk/Home/product-details"
+Languages:
+- Language: en
+  Fields:
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
+    Hint: __Display name
+    Value: "Product Details"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "Product Details"
+- Language: es-ES
+  Fields:
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
+    Hint: __Display name
+    Value: "Detalles del producto"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "Detalles del producto"

@@ -17,7 +17,7 @@ Use one storefront and one Auth0 database connection. Start with four synthetic 
 
 ## Run the demo
 
-Start signed out and select **New York** for the guest location example. Then sign in as the two consumers in turn to show two promotions within the same role. Repeat with the two business buyers to show a buying guide versus a quote. Use a separate browser profile for each account when recording CDP activity, and sign in again after changing the Auth0 metadata.
+Set `ENABLE_DEMO_MARKET_SWITCH=true` on the demo rendering host and restart it. Start signed out and select **New York** on Home to simulate the guest location example. Then sign in as the two consumers in turn to show two promotions within the same role. Repeat with the two business buyers to show a buying guide versus a quote. Use a separate browser profile for each account when recording CDP activity, and sign in again after changing the Auth0 metadata.
 
 The **Storefront Home** template has language-versioned fields named `HomeOfficePromotion`, `HybridWorkerPromotion`, `MeetingRoomPromotion`, and `ProcurementPromotion`. Authors can edit the promotion copy in the CMS once the site is connected. Until then the storefront uses the bundled English and Spanish copy. A missing or mismatched segment falls back to the role's default promotion.
 

@@ -3,7 +3,7 @@ import { draftMode, headers } from 'next/headers';
 import type { Field } from '@sitecore-content-sdk/nextjs';
 import { SitecoreClient } from '@sitecore-content-sdk/nextjs/client';
 import config from '../../sitecore.config';
-import { isGuidePath, sitecoreLanguages, type Locale, type Product } from './content';
+import { isGuidePath, sitecoreLanguages, type Locale } from './content';
 
 const client = config ? new SitecoreClient(config) : null;
 const previewContextId = process.env.SITECORE_PREVIEW_CONTEXT_ID;
@@ -41,10 +41,8 @@ export const getCmsPage = cache(async (locale: Locale, path: string) => {
   }
 });
 
-export const getCmsFields = cache(async (locale: Locale, path: string) =>
-  (await getCmsPage(locale, path))?.layout.sitecore.route?.fields);
-
-export type CmsFields = Awaited<ReturnType<typeof getCmsFields>>;
+type CmsRoute = NonNullable<Awaited<ReturnType<typeof getCmsPage>>>['layout']['sitecore']['route'];
+export type CmsFields = NonNullable<CmsRoute>['fields'] | undefined;
 
 const buyingGuideTemplate = 'a088628450e24612aa411048547d18ef';
 const guideCategoryTemplate = '29caa6820bfd46edb1b51cea03380fde';
@@ -174,6 +172,7 @@ const resourcePageQuery = `
   query ResourcePage($path: String!, $language: String!) {
     item(path: $path, language: $language) {
       name
+      url { path }
       template { id }
       Title: field(name: "Title") { jsonValue }
       Summary: field(name: "Summary") { jsonValue }
@@ -186,6 +185,30 @@ const resourcePageQuery = `
 `;
 
 type ResourceFields = Record<string, { jsonValue?: unknown } | null>;
+type ResourceItem = { name: string; template: { id: string }; url: { path: string } } & ResourceFields;
+
+const readResource = cache(async (locale: Locale, path: string, preview = false) => {
+  const dataClient = preview ? previewClient : client;
+  if (!dataClient) return undefined;
+  try {
+    const { item } = await dataClient.getData<{ item?: ResourceItem }>(resourcePageQuery, {
+      path, language: sitecoreLanguages[locale],
+    });
+    if (!item) return undefined;
+    const { name, template, url, ...raw } = item;
+    const fields = Object.fromEntries(Object.entries(raw).map(([key, field]) => [key, field?.jsonValue])) as CmsFields;
+    return { name, kind: getGuideKind(template.id), path: url?.path.replace(/^\/+|\/+$/g, ''), fields };
+  } catch {
+    console.error('Unable to load the Signal & Desk resource page from Sitecore');
+    return undefined;
+  }
+});
+
+export const getFeaturedArticle = cache(async (locale: Locale, id: string, preview: boolean) => {
+  const article = await readResource(locale, id, preview);
+  if (article?.kind !== 'article' || !article.path || !isGuidePath(article.path)) return undefined;
+  return { path: article.path, fields: article.fields, title: readText(article.fields, 'Title', article.name) };
+});
 
 export const getResourcePage = cache(async (locale: Locale, slug: string) => {
   if (!client) return undefined;
@@ -193,18 +216,7 @@ export const getResourcePage = cache(async (locale: Locale, slug: string) => {
     [...categories, ...articles].find(({ path }) => path.toLowerCase() === encodeURI(slug).toLowerCase()
       || path.toLowerCase() === slug.toLowerCase()));
   if (slug !== 'resources' && !match) return undefined;
-  try {
-    const { item } = await client.getData<{ item?: { name: string; template: { id: string } } & ResourceFields }>(
-      resourcePageQuery, { path: match?.id ?? resourcesRoot, language: sitecoreLanguages[locale] },
-    );
-    if (!item) return undefined;
-    const { name, template, ...raw } = item;
-    const fields = Object.fromEntries(Object.entries(raw).map(([key, field]) => [key, field?.jsonValue])) as CmsFields;
-    return { name, kind: getGuideKind(template.id), fields };
-  } catch {
-    console.error('Unable to load the Signal & Desk resource page from Sitecore');
-    return undefined;
-  }
+  return readResource(locale, match?.id ?? resourcesRoot);
 });
 
 export function readEditableText(fields: CmsFields, key: string): Field<string> | undefined {
@@ -228,20 +240,5 @@ export function readImage(fields: CmsFields) {
     alt: 'alt' in image && typeof image.alt === 'string' ? image.alt : '',
     width: 'width' in image ? Number(image.width) : undefined,
     height: 'height' in image ? Number(image.height) : undefined,
-  };
-}
-
-export function readProduct(product: Product, locale: Locale, fields: CmsFields) {
-  const priceField = fields?.Price;
-  const value = priceField && 'value' in priceField ? priceField.value : undefined;
-  const price = typeof value === 'number' || (typeof value === 'string' && value.trim())
-    ? Number(value) : NaN;
-
-  return {
-    ...product,
-    title: readText(fields, 'Title', product[locale].title),
-    summary: readText(fields, 'Summary', product[locale].summary),
-    sku: readText(fields, 'Sku', product.sku),
-    price: Number.isFinite(price) && price > 0 ? price : product.price,
   };
 }

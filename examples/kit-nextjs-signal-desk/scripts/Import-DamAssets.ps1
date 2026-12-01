@@ -6,7 +6,9 @@ param(
     [string]$Checkpoint,
     [switch]$ExistingOnly,
     [switch]$ProductCatalog,
-    [switch]$Collections
+    [switch]$Collections,
+    [switch]$ProductPublicLinks,
+    [string]$ProductSku
 )
 
 $ErrorActionPreference = 'Stop'
@@ -15,8 +17,12 @@ if ($ContentHubUrl.Scheme -ne 'https' -or $ContentHubUrl.AbsolutePath -ne '/' -o
     throw 'Supply the HTTPS Content Hub origin without a path, credentials, or query.'
 }
 if ($File -and $InspectAssetId) { throw 'Choose an image to import or an asset ID to inspect.' }
-if (($ProductCatalog -or $Collections) -and ($File -or $InspectAssetId -or $ExistingOnly -or ($ProductCatalog -and $Collections))) {
-    throw 'Choose one operation: seed the product catalog, seed collections, import photos, or inspect an asset.'
+if ($ProductSku -and (-not $ProductPublicLinks -or $ProductSku -cnotmatch '^SD-[A-Z0-9]+(-[A-Z0-9]+)*$')) {
+    throw 'Supply an uppercase seed SKU with -ProductPublicLinks.'
+}
+$damSpecialModes = @($ProductCatalog, $Collections, $ProductPublicLinks) | Where-Object { $_ }
+if (@($damSpecialModes).Count -gt 1 -or ($damSpecialModes -and ($File -or $InspectAssetId -or $ExistingOnly))) {
+    throw 'Choose one operation: seed the product catalog, seed collections, create product public links, import photos, or inspect an asset.'
 }
 $damOrigin = $ContentHubUrl.GetLeftPart([UriPartial]::Authority)
 $damManifest = (Resolve-Path -LiteralPath $Manifest).Path
@@ -72,6 +78,9 @@ try {
     if ($InspectAssetId) { $damArgs += @('inspect', "$InspectAssetId") }
     if ($ProductCatalog) { $damArgs += @('products', '-') }
     elseif ($Collections) { $damArgs += @('collections', '-') }
+    elseif ($ProductPublicLinks) {
+        $damArgs += @('public-links', $(if ($ProductSku) { $ProductSku } else { '-' }))
+    }
     elseif (-not $File -and -not $InspectAssetId) { $damArgs += @('batch', '-') }
     if ($ExistingOnly) { $damArgs += '--existing-only' }
     $damToken.access_token | & $damNode @damArgs

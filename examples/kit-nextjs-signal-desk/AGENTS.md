@@ -16,6 +16,8 @@ When a task establishes a repeatable convention for this storefront, update this
 
 For new Signal & Desk demo imagery, keep a reference copy and its marketing metadata under [demo/asset-copies](demo/asset-copies/README.md). Use Content Hub DAM or the SitecoreAI Media Library for assets selected by authors. Reuse the documented DAM importer for photo batches and verify the asset IDs and metadata after import.
 
+Use the [product public link batch](demo/SETUP.md#create-public-product-previews) for approved catalog master images. Publish the existing Preview rendition and confirm it works without authentication before verifying Shop.
+
 ## Rebuilding the demo
 
 Use [demo/SETUP.md](demo/SETUP.md) as the entry point for a new environment. Update it when adding a demo integration or changing the restore sequence. Record the seed data or script, tenant-specific configuration, and a verification step. For DAM imagery, seed English and Spanish descriptions and alt text, retain the localized titles in the manifest, and reuse the controlled tag vocabulary. Verify one image in both locales and check its linked tags before running a full seed against a new sandbox.
@@ -23,3 +25,17 @@ Use [demo/SETUP.md](demo/SETUP.md) as the entry point for a new environment. Upd
 ## Demo inventory
 
 Keep [demo/stock-seed.json](demo/stock-seed.json) keyed by Content Hub `ProductNumber` when changing the product seed. Reuse the server-side inventory helper for availability and checkout. Verify that completed checkout deducts stock and restarting the process restores it.
+
+Keep simulated USD prices in [demo/price-seed.json](demo/price-seed.json), keyed by the same SKU. When adding a seeded product, verify its price on Shop and on its detail page.
+
+Store cart quantities by SKU and normalize older cart cookies on read. Verify that a DAM product can be added in either language and that simulated checkout deducts the same SKU's inventory.
+
+Reuse the storefront quantity selector for product detail and cart forms. Product detail quantities start at one and account for units already in the cart. Cart quantities replace the current line count. Verify both forms against the same server-side stock and per-SKU limit.
+
+## Commerce pages
+
+Use `readCatalogProduct` for server-side product details cached by SKU and locale. Set `CONTENT_HUB_PRODUCT_CACHE_SECONDS` on the rendering host to control revalidation. Keep availability and cart calculations outside this cache. Verify that repeat requests for the same SKU and locale reuse the cached lookup.
+
+Use `getShopPage` to resolve up to 12 cards per request, with the same category filter for the first and subsequent requests. Keep search and sitemap queries lightweight. Connected products use public Content Hub master renditions. Verify pagination, category resets, and the reserved image slot for a product without a public rendition.
+
+Reuse the shared Sitecore Product Details page and the common `/{locale}/shop/{sku}/{display-name-slug}` path builder. Content Hub owns product facts. Store editorial product and article selections on rendering datasource items so authors can change them in the Page Builder Content tab. Verify each card resolves its reference in both languages. Use the Headless Layout's `headless-main` and `headless-footer` roots around the fixed UI on Shop, Product Details, Search, and Cart. Verify that both roots have nonempty editor chrome IDs as well as testable drop zones in Page Builder. See the [Page Builder workflow](README.md#page-builder-demo-component-catalog).

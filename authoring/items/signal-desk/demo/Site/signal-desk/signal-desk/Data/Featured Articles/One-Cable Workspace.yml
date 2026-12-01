@@ -1,0 +1,26 @@
+---
+ID: "086aa6a9-9e2e-4d71-a143-787a0a8fff37"
+Parent: "971f430a-967b-4da8-9c47-3fd15edf5a9e"
+Template: "c17a4194-59f7-4cd6-b11d-2b4f81889097"
+Path: "/sitecore/content/signal-desk/signal-desk/Data/Featured Articles/One-Cable Workspace"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261201T011500Z"
+    - ID: "9dc6a802-5652-45da-9918-d8e57a2b9a49"
+      Hint: Article
+      Value: "{009AC2C2-E4E8-418A-A912-96DA259538E0}"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261201T011500Z"
+    - ID: "9dc6a802-5652-45da-9918-d8e57a2b9a49"
+      Hint: Article
+      Value: "{009AC2C2-E4E8-418A-A912-96DA259538E0}"

@@ -1,0 +1,20 @@
+---
+ID: "e9ab503b-db58-4ea1-8c47-cbfa3a90b045"
+Parent: "8580525b-ee90-4410-aa9e-1896cd62f0cd"
+Template: "e269fbb5-3750-427a-9149-7aa950b49301"
+Path: "/sitecore/templates/Project/Signal Desk/Featured Product/Content"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261201T011500Z"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261201T011500Z"

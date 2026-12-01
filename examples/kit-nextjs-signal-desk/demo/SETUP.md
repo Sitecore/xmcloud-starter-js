@@ -30,6 +30,10 @@ dotnet sitecore ser push -n $demoAuthoringAlias -i 'SignalDesk.*'
 
 The [serialization modules](../../../authoring/items/signal-desk) restore the templates, renderings, placeholders, media, and site items. Confirm `signal-desk` is listed in Channels, with the site root at `/sitecore/content/signal-desk/signal-desk`. If the environment needs channel registration, use the [site provisioning steps](../../../docs/sitecoreai-operations.md#provisioning-and-content) for that root. Review any existing collection before creating a site with the same name. Publish the site and its required dependencies.
 
+In Page Builder, open Shop, Search, Cart, and Product Details under Home in both languages. Check the component areas above and below the fixed storefront UI. Product Details uses a sample product in Page Builder. Open the Featured Product from Home or a product from Shop to verify its public URL and structured data. The [commerce authoring instructions](../README.md#page-builder-demo-component-catalog) describe the shared page.
+
+On Home, verify the Featured Product and Featured Article datasources in the Content tab in English and Spanish. Enable `ENABLE_DEMO_MARKET_SWITCH` on presentation hosts that need the simulated New York guest scenario. The switch is off by default.
+
 Set `NEXT_PUBLIC_DEFAULT_SITE_NAME=signal-desk` and provide the environment's Live Context ID. For Page Builder also provide the Preview Context ID and editing secret, then select **Local host** with the exact port from Next.js. Verify Home, Shop, Resources, and For business in both languages. Select **Storefront Hero** and confirm the datasource fields can be edited.
 
 ## 3. Seed Content Hub DAM
@@ -85,11 +89,25 @@ From the storefront directory, run this after importing the DAM photos. Use an O
 
 The [product seed](product-catalog.json) creates one **Signal & Desk** commerce catalog and one brand, plus 25 products, five in each family. Each family links to a matching category and the brand. Each product has a stable SKU, English and Spanish labels and a short description in both languages, and a master image linked to the existing DAM asset. The batch uploads new seed images with bilingual metadata, then links the catalog cover and each family cover as master assets. The seed verifies the category-to-family-to-product paths and reuses matching records on rerun. In Content Hub, open **Products → Commerce catalogs → Signal & Desk** and check the list. Open **Relay Wireless Headphones** to verify an example product and its image. [Content Hub product creation](https://doc.sitecore.com/ch/en/users/content-hub/add-a-product.html)
 
+#### Create public product previews
+
+The catalog batch creates public links for approved product master images with a generated Preview rendition. It reuses usable links and verifies anonymous image delivery. Use an OAuth identity that can create public links. The storefront uses its own read-only OAuth identity to resolve them.
+
+Approve any newly imported product images through Content Hub, then run the links-only batch. This command also works in a sandbox where the products and images were already seeded.
+
+```powershell
+.\scripts\Import-DamAssets.ps1 -ContentHubUrl $demoDamUrl -ProductPublicLinks
+```
+
+To validate one product first, add `-ProductSku SD-TONE-01`. Check **Public links** on the asset and load its Shop card and detail page. The batch publishes the existing Preview rendition. The master file remains in DAM as the source. [Content Hub public links](https://doc.sitecore.com/ch/en/users/content-hub/create-public-links.html)
+
 #### Localized display names
 
 Content Hub stores a shared `ProductName` and a multilingual `ProductLabel`. In the seeded sandbox, the product entity display template uses `ProductName`, so some admin headings show the shared name. The product's **Label** and **Short description** fields show the selected culture. Product families and categories follow the same pattern with their own Name and Label fields.
 
-When connecting the storefront to Content Hub, use `ProductLabel`, `ProductFamilyLabel`, and `ProductCategoryLabel` for public display. Map storefront `en` to `en-US` and `es` to `es-ES`, and use the shared names as fallbacks when a label is missing. Use `ProductNumber` as the SKU across locales. [Content Hub product fields](https://doc.sitecore.com/ch/en/users/content-hub/add-a-product.html)
+Set the server-side `CONTENT_HUB_ORIGIN`, `CONTENT_HUB_CLIENT_ID`, and `CONTENT_HUB_CLIENT_SECRET` using the [environment example](../.env.remote.example). Use a read-only OAuth client with Client Credentials and access scoped to the demo catalog, products, and their public image links. Restart the rendering host and open the Relay link from Home. Verify that the description matches Content Hub in both languages. The storefront also supports the bundled Relay and Anchor fixtures for setup without Content Hub credentials. The sandbox seed carries product facts and image relationships. The [demo price seed](price-seed.json) supplies simulated USD prices by SKU for Shop and product details.
+
+The storefront maps `en` to `en-US` and `es` to `es-ES`, uses `ProductLabel` for display, and falls back to `ProductName` when needed. `ProductNumber` is the SKU across locales. Shop resolves cards and images in batches of 12, with a category selector backed by the Content Hub category and product-family relations. Connected products use public Content Hub renditions of their master assets. Verify a Shop card and its product detail page with a public rendition and scroll past the first batch. [Content Hub product fields](https://doc.sitecore.com/ch/en/users/content-hub/add-a-product.html) · [Public renditions](https://doc.sitecore.com/ch/en/developers/cloud-dev/public-links.html)
 
 ### Seed the DAM asset collections
 
@@ -109,7 +127,7 @@ The [demo stock seed](stock-seed.json) provides initial quantities by SKU for th
 
 | Integration | Setup and verification |
 | --- | --- |
-| Vercel | Link the Git repo, set `examples/kit-nextjs-signal-desk` as the project root and `main` as the production branch. Configure environment variables and verify the commit and both languages on the production URL. See the [Vercel runbook](../../../docs/sitecoreai-operations.md#vercel-production-deployment). |
+| Vercel | Link the Git repo, set `examples/kit-nextjs-signal-desk` as the project root and `main` as the production branch. Configure environment variables, including the three `CONTENT_HUB_*` values for the live catalog. Verify the commit and both languages on the production URL. See the [Vercel runbook](../../../docs/sitecoreai-operations.md#vercel-production-deployment). |
 | Auth0 | Configure the app and seed the four [demo accounts](DEMO-ACCOUNTS.md). Verify consumer and business promotions plus simulated checkout and quoting. Follow the [Auth0 setup](../README.md#connect-auth0). |
 | Search, analytics, personalization, Scrunch, and Send | Follow the [integration notes](../README.md#search-personalization-analytics-and-ai-visibility) for current wiring and remaining tenant setup. DAM tags support asset discovery. Each storefront search, analytics, or AI visibility demo has its own configuration. |
 

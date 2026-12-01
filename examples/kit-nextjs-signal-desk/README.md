@@ -44,17 +44,17 @@ Use the Auth0 settings in [.env.remote.example](.env.remote.example). Save the c
 
 ## SitecoreAI authoring and serialization
 
-The [structure module](../../authoring/items/signal-desk/SignalDesk.Structure.module.json) contains the reusable Storefront Page template, Product Page, Buying Guide, and Storefront Home. The repo's existing `sitecore.json` discovers the module.
+The [structure module](../../authoring/items/signal-desk/SignalDesk.Structure.module.json) contains the reusable Storefront Page, Buying Guide, Resource Category, and Storefront Home templates. The repo's existing `sitecore.json` discovers the module.
 
 From the repo root, validate with `dotnet sitecore ser validate -i SignalDesk.Structure`. After confirming the dedicated demo environment, preview the template push with `dotnet sitecore ser push -n <environment> -i SignalDesk.Structure --what-if`.
 
-The demo tenant has a dedicated `signal-desk` site in the Signal Desk collection. The serialized content includes Home, Shop, Relay Wireless Headphones, Anchor USB-C Dock, Resources, and the business page. The app reads page title, summary, SEO and image fields, plus SKU, price and specifications on products, body copy on articles, and homepage promotions for the market, roles, and [demo segments](demo/DEMO-ACCOUNTS.md). Public `/es` URLs request `es-ES` in Sitecore.
+The demo tenant has a dedicated `signal-desk` site in the Signal Desk collection. The serialized content includes Home, Shop, Resources, For business, Search, Cart, and Product Details. The app reads page titles, summaries, SEO and image fields, article body copy, and homepage promotions for the market, roles, and [demo segments](demo/DEMO-ACCOUNTS.md). Public `/es` URLs request `es-ES` in Sitecore.
 
 In Content Editor, add a **Resource Category** under **Home → Resources**, then add **Buying Guide** items under the category. Set the title, summary, body, image, and SEO fields, add the Spanish version, and publish the relevant items. The storefront discovers these items for the resource listing, article routes, search, and sitemap. An article URL uses the Sitecore category and article slugs, for example `/en/resources/desk-setup/one-cable-workspace`. Use the same slugs for the English and Spanish versions. Keep the Sitecore category item ID as the identifier if you use the category for personalization or analytics.
 
 Set a category's **Image** field in each language to show artwork on its Resources card and category page. Use Media Library assets or select a DAM asset after the connector is configured.
 
-Set `NEXT_PUBLIC_DEFAULT_SITE_NAME=signal-desk` and use the Live Context ID for `SITECORE_EDGE_CONTEXT_ID`. The [media module](../../authoring/items/signal-desk/SignalDesk.Media.module.json) includes the three storefront images under the site's Media Library folder. To move a page to DAM later, replace its Image field with a DAM asset that supplies an HTTPS URL. The same field feeds the page, product structured data, and search cards.
+Set `NEXT_PUBLIC_DEFAULT_SITE_NAME=signal-desk` and use the Live Context ID for `SITECORE_EDGE_CONTEXT_ID`. The [media module](../../authoring/items/signal-desk/SignalDesk.Media.module.json) carries the demo Media Library images. For authorable content, select an approved DAM asset that supplies an HTTPS URL in the Image field.
 
 For local Page Builder, put the environment's Preview Context ID in `SITECORE_PREVIEW_CONTEXT_ID` and configure `SITECORE_EDITING_SECRET` from SitecoreAI Deploy. Run `npm run dev` and select **Local host** with the exact URL printed by Next.js. On **Home**, select **Storefront Hero** to edit the eyebrow, heading, summary, CTA text, and image on its datasource. On **Resources**, select **Resources Listing** or select a category card field to edit the underlying category. These renderings are available in the `headless-main` placeholder on Home and Resources. Use **Preview** to follow links as a visitor.
 
@@ -62,7 +62,15 @@ For the DAM picker test, select the hero's Image field and choose an approved Co
 
 ### Page Builder demo component catalog
 
-Use the main placeholder on Home, Resources, resource categories, articles, or For business to add these components.
+Open **Shop**, **Search**, **Cart**, or **Product Details** under Home in Page Builder. Add components above or below the fixed storefront UI. Product Details shows a sample Relay product in the editor. Components on that page are shared across product URLs.
+
+On Home, select **Featured Product** and open **Content**. Select or create a Featured Product content item and set **Product SKU** to a Content Hub value such as `SD-RELAY-01`. The homepage starts with Relay in both languages. The storefront matches the SKU to `ProductNumber` within the Signal & Desk catalog and uses the localized product label to build `/{locale}/shop/{sku}/{display-name-slug}`.
+
+Select **Featured Article** and open **Content** to choose a Buying Guide under Resources. The homepage starts with **Set up a one-cable workspace**. The card follows the selected article's title, image, and URL in the current language.
+
+Authors enter the SKU in the current template. A Marketplace custom field can provide a searchable Content Hub product selector and save the SKU and display name on the datasource item. [Page Builder custom fields](https://doc.sitecore.com/mp/en/developers/marketplace/page-builder-custom-fields.html)
+
+Use the commerce placeholders or the main placeholder on Home, Resources, resource categories, articles, or For business to add these components.
 
 | Component | What authors can build |
 | --- | --- |
