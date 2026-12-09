@@ -108,7 +108,7 @@ export default function ClientImage({
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { priority: _rp, loading: _rl, fetchPriority: _rf, wrapperClass: _wc, ...restProps } = rest;
-  const imageValueProps = (image?.value as ImageProps) || {};
+  const imageValueProps = (image?.value as unknown as ImageProps) || {};
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { priority: _ivp, loading: _ivl, fetchPriority: _ivf, ...imageValueRest } = imageValueProps;
 

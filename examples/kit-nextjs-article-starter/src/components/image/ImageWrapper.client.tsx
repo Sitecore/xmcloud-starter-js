@@ -110,7 +110,7 @@ export const ImageWrapperClient: React.FC<ImageWrapperProps> = (props) => {
       ) : (
         <NextImage
           loader={isPicsumImage ? placeholderImageLoader : undefined}
-          {...(image?.value as ImageProps)}
+          {...(image?.value as unknown as ImageProps)}
           className={className}
           unoptimized={isUnoptimized}
           priority={inView ? true : false}
