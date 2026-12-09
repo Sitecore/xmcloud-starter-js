@@ -92,7 +92,7 @@ export default function ClientImage({
   // Extract priority, loading, and fetchPriority from rest and image.value to avoid conflicts
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { priority: _restPriority, loading: _restLoading, fetchPriority: _restFetchPriority, ...restProps } = rest;
-  const imageValueProps = (image?.value as ImageProps) || {};
+  const imageValueProps = (image?.value as unknown as ImageProps) || {};
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { priority: _imageValuePriority, loading: _imageValueLoading, fetchPriority: _imageValueFetchPriority, ...imageValueRest } = imageValueProps;
 
