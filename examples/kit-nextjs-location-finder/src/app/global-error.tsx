@@ -32,34 +32,34 @@ export default function GlobalError() {
   // Prevent search engines from indexing error pages
   const noIndexTag = <meta name="robots" content="noindex, nofollow" />;
 
+  let content: React.ReactNode;
+
   if (loading) {
-    return (
-      <>
-        {noIndexTag}
-        <div>Loading...</div>
-      </>
+    content = <div>Loading...</div>;
+  } else if (page) {
+    content = (
+      <Providers page={page}>
+        <Layout page={page} />
+      </Providers>
     );
-  }
-
-  if (page) {
-    return (
-      <>
-        {noIndexTag}
-        <Providers page={page}>
-          <Layout page={page} />
-        </Providers>
-      </>
-    );
-  }
-
-  return (
-    <>
-      {noIndexTag}
+  } else {
+    content = (
       <div style={{ padding: 10 }}>
         <h1>500 Internal Server Error</h1>
-        <p>There is a problem with the resource you are looking for, and it cannot be displayed.</p>
+        <p>
+          There is a problem with the resource you are looking for, and it
+          cannot be displayed.
+        </p>
         <Link href="/">Go to the Home page</Link>
       </div>
-    </>
+    );
+  }
+
+  // global-error replaces the root layout, which does not render <html>.
+  return (
+    <html lang={scConfig.defaultLanguage}>
+      <head>{noIndexTag}</head>
+      <body>{content}</body>
+    </html>
   );
 }
